@@ -298,7 +298,15 @@ export default function SettingsScreen() {
 
                         const parsed = await parseXml(xml);
                         const outlines = parsed?.opml?.body?.outline;
-                        if (!outlines) return;
+                        if (!outlines) {
+                          Toast.show({
+                            type: "error",
+                            text1: t("import"),
+                            text2: t("error"),
+                            position: "bottom",
+                          });
+                          return;
+                        }
 
                         // 追加されているURLを除外して取得する
                         const urls = outlines

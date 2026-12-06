@@ -60,6 +60,14 @@
           "androidTVIcon": "./assets/images/icon.png"
         }
       ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ],
       "expo-web-browser",
       "react-native-legal",
       "expo-image",
