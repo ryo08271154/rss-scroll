@@ -10,6 +10,8 @@
 
   "add": "Add",
   "remove": "Remove",
+  "import": "Import",
+  "export": "Export",
   "articleSaved": "Article has been saved to your list.",
   "articleRemoved": "Article has been removed from your list.",
   "noSavedArticlesTitle": "No saved articles yet.",

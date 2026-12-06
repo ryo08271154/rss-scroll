@@ -5,11 +5,13 @@ import {
   cancelAllNotifications,
   requestNotificationPermission,
 } from "@/lib/notifications";
-import { fetchRss } from "@/lib/rss";
+import { fetchRss, parseXml } from "@/lib/rss";
 import { reloadAppAsync } from "expo";
 import * as Application from "expo-application";
 import Constants from "expo-constants";
 import * as Device from "expo-device";
+import * as DocumentPicker from "expo-document-picker";
+import { File } from "expo-file-system";
 import { router, Tabs } from "expo-router";
 import { openBrowserAsync } from "expo-web-browser";
 import { useContext, useEffect, useState } from "react";
@@ -268,6 +270,68 @@ export default function SettingsScreen() {
                     onPress={() => handleAddUrl(newUrl)}
                   />
                 )}
+
+                <View>
+                  <Button
+                    title={t("import")}
+                    onPress={async () => {
+                      try {
+                        const result = await DocumentPicker.getDocumentAsync({
+                          type: [
+                            "text/x-opml",
+                            "text/xml",
+                            "application/xml",
+                            "application/octet-stream",
+                          ],
+                        });
+                        if (result.canceled) return;
+                        const asset = result.assets[0];
+
+                        let xml: string;
+                        if (Platform.OS === "web") {
+                          if (!asset.file) return;
+                          xml = await asset.file.text();
+                        } else {
+                          const file = new File(asset.uri);
+                          xml = await file.text();
+                        }
+
+                        const parsed = await parseXml(xml);
+                        const outlines = parsed?.opml?.body?.outline;
+                        if (!outlines) return;
+
+                        // 追加されているURLを除外して取得する
+                        const urls = outlines
+                          .flatMap((category: any) =>
+                            category.outline.map(
+                              (feed: any) => feed["@_xmlUrl"],
+                            ),
+                          )
+                          .filter(
+                            (url: string) =>
+                              !settings
+                                .find((s) => s.key === "rssFeedUrls")
+                                ?.value.includes(url),
+                          );
+
+                        await handleChange("rssFeedUrls", [
+                          ...settings.find((item) => item.key === "rssFeedUrls")
+                            ?.value,
+                          ...urls,
+                        ]);
+                        Toast.show({
+                          type: "success",
+                          text1: t("import"),
+                          text2: `${t("success")}: ${urls.length}`,
+                          position: "bottom",
+                        });
+                      } catch (error) {
+                        console.error(error);
+                      }
+                    }}
+                  />
+                </View>
+
                 {Array.isArray(setting.value) && setting.value.length > 0 ? (
                   <View style={styles.urlList}>
                     {setting.value.map((url: string, urlIndex: number) => (
@@ -377,6 +441,7 @@ const styles = StyleSheet.create({
   },
   urlsContainer: {
     marginBottom: 12,
+    gap: 20,
   },
   urlList: {
     marginTop: 12,
