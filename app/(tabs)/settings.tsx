@@ -5,7 +5,7 @@ import {
   cancelAllNotifications,
   requestNotificationPermission,
 } from "@/lib/notifications";
-import { fetchRss, parseXml } from "@/lib/rss";
+import { clearCachedRssItems, fetchRss, parseXml } from "@/lib/rss";
 import { reloadAppAsync } from "expo";
 import * as Application from "expo-application";
 import Constants from "expo-constants";
@@ -161,11 +161,79 @@ export default function SettingsScreen() {
     }
   }
 
-  function handleRemoveUrl(indexToRemove: number) {
+  async function handleRemoveUrl(indexToRemove: number) {
     const currentItem = settings.find((item) => item.key === "rssFeedUrls");
     const urls = Array.isArray(currentItem?.value) ? currentItem.value : [];
     const nextUrls = urls.filter((_, index) => index !== indexToRemove);
     handleChange("rssFeedUrls", nextUrls);
+    await clearCachedRssItems(urls[indexToRemove]);
+  }
+
+  function collectFeedUrls(node: any): string[] {
+    if (Array.isArray(node)) return node.flatMap(collectFeedUrls);
+    if (!node || typeof node !== "object") return [];
+
+    const url = node["@_xmlUrl"];
+    if (typeof url === "string") return [url];
+    return collectFeedUrls(node.outline);
+  }
+
+  async function handleImportOpml() {
+    try {
+      const result = await DocumentPicker.getDocumentAsync({
+        type:
+          Platform.OS === "web"
+            ? ["*/*"]
+            : [
+                "text/x-opml",
+                "text/xml",
+                "application/xml",
+                "application/octet-stream",
+              ],
+      });
+      if (result.canceled) return;
+      const asset = result.assets[0];
+
+      let xml: string;
+      if (Platform.OS === "web") {
+        if (!asset.file) return;
+        xml = await asset.file.text();
+      } else {
+        const file = new File(asset.uri);
+        xml = await file.text();
+      }
+
+      const parsed = await parseXml(xml);
+      const outline = parsed?.opml?.body?.outline;
+      if (!outline) {
+        throw new Error("No outlines found in OPML file.");
+      }
+
+      // 追加されているURLを除外して取得する
+      const urls = collectFeedUrls(outline).filter(
+        (url: string) =>
+          !settings.find((s) => s.key === "rssFeedUrls")?.value.includes(url),
+      );
+
+      await handleChange("rssFeedUrls", [
+        ...settings.find((item) => item.key === "rssFeedUrls")?.value,
+        ...urls,
+      ]);
+      Toast.show({
+        type: "success",
+        text1: t("import"),
+        text2: `${t("success")}: ${urls.length}`,
+        position: "bottom",
+      });
+    } catch (error: any) {
+      console.error(error);
+      Toast.show({
+        type: "error",
+        text1: t("import"),
+        text2: `${t("error")}: ${error.message}`,
+        position: "bottom",
+      });
+    }
   }
 
   function launchNotice() {
@@ -273,70 +341,8 @@ export default function SettingsScreen() {
 
                 <View>
                   <Button
-                    title={t("import")}
-                    onPress={async () => {
-                      try {
-                        const result = await DocumentPicker.getDocumentAsync({
-                          type: [
-                            "text/x-opml",
-                            "text/xml",
-                            "application/xml",
-                            "application/octet-stream",
-                          ],
-                        });
-                        if (result.canceled) return;
-                        const asset = result.assets[0];
-
-                        let xml: string;
-                        if (Platform.OS === "web") {
-                          if (!asset.file) return;
-                          xml = await asset.file.text();
-                        } else {
-                          const file = new File(asset.uri);
-                          xml = await file.text();
-                        }
-
-                        const parsed = await parseXml(xml);
-                        const outlines = parsed?.opml?.body?.outline;
-                        if (!outlines) {
-                          Toast.show({
-                            type: "error",
-                            text1: t("import"),
-                            text2: t("error"),
-                            position: "bottom",
-                          });
-                          return;
-                        }
-
-                        // 追加されているURLを除外して取得する
-                        const urls = outlines
-                          .flatMap((category: any) =>
-                            category.outline.map(
-                              (feed: any) => feed["@_xmlUrl"],
-                            ),
-                          )
-                          .filter(
-                            (url: string) =>
-                              !settings
-                                .find((s) => s.key === "rssFeedUrls")
-                                ?.value.includes(url),
-                          );
-
-                        await handleChange("rssFeedUrls", [
-                          ...settings.find((item) => item.key === "rssFeedUrls")
-                            ?.value,
-                          ...urls,
-                        ]);
-                        Toast.show({
-                          type: "success",
-                          text1: t("import"),
-                          text2: `${t("success")}: ${urls.length}`,
-                          position: "bottom",
-                        });
-                      } catch (error) {
-                        console.error(error);
-                      }
-                    }}
+                    title={`${t("import")} (OPML)`}
+                    onPress={handleImportOpml}
                   />
                 </View>
 

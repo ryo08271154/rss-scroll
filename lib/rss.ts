@@ -75,8 +75,8 @@ export async function getCachedRssItems(url: string): Promise<any[] | null> {
     return null;
   }
 }
-export async function clearCachedRssItems() {
-  await AsyncStorage.removeItem("rssItems");
+export async function clearCachedRssItems(url: string) {
+  await AsyncStorage.removeItem(`rssItems:${url}`);
 }
 export async function getRss(
   useCache: boolean = true,
