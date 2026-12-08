@@ -10,6 +10,8 @@
 
   "add": "추가",
   "remove": "삭제",
+  "import": "가져오기",
+  "export": "내보내기",
   "articleSaved": "기사가 목록에 저장되었습니다.",
   "articleRemoved": "기사가 목록에서 삭제되었습니다.",
   "noSavedArticlesTitle": "아직 저장된 기사가 없습니다.",

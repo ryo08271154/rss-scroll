@@ -10,6 +10,8 @@
 
   "add": "追加",
   "remove": "削除",
+  "import": "インポート",
+  "export": "エクスポート",
   "articleSaved": "記事がリストに保存されました。",
   "articleRemoved": "記事がリストから削除されました。",
   "noSavedArticlesTitle": "保存された記事はありません。",

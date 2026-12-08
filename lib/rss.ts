@@ -4,7 +4,8 @@ import { SettingItem } from "@/types/settings";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { XMLParser } from "fast-xml-parser";
 import { Alert, Platform } from "react-native";
-export async function fetchRss(url: string): Promise<any> {
+
+export async function parseXml(xml: string): Promise<any> {
   const parser = new XMLParser({
     ignoreAttributes: false,
     attributeNamePrefix: "@_",
@@ -12,7 +13,10 @@ export async function fetchRss(url: string): Promise<any> {
     parseTagValue: true,
     isArray: (name) => ["item", "entry", "media:content"].includes(name),
   });
+  return await parser.parse(xml);
+}
 
+export async function fetchRss(url: string): Promise<any> {
   // Web 環境では CORS 回避のためプロキシ API を経由する
   let fetchUrl = url;
   if (Platform.OS === "web") {
@@ -26,9 +30,7 @@ export async function fetchRss(url: string): Promise<any> {
   console.log(`Fetching RSS: ${url} - Status: ${res.status}`);
   const xml = await res.text();
 
-  const parsed = await parser.parse(xml);
-
-  return parsed;
+  return parseXml(xml);
 }
 
 export async function fetchAllRss(
@@ -73,8 +75,8 @@ export async function getCachedRssItems(url: string): Promise<any[] | null> {
     return null;
   }
 }
-export async function clearCachedRssItems() {
-  await AsyncStorage.removeItem("rssItems");
+export async function clearCachedRssItems(url: string) {
+  await AsyncStorage.removeItem(`rssItems:${url}`);
 }
 export async function getRss(
   useCache: boolean = true,
@@ -200,10 +202,7 @@ export async function getRssArticles(
         imageUrl: extractImageUrl(item),
         url,
         pubDate: extractText(
-          item.pubDate ??
-            item.published ??
-            item.updated ??
-            item["dc:date"],
+          item.pubDate ?? item.published ?? item.updated ?? item["dc:date"],
         ),
         source,
       });
