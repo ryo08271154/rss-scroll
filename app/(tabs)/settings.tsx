@@ -1,6 +1,7 @@
 import UpdateAvailable from "@/components/UpdateAvailable";
 import { SettingsContext } from "@/context/SettingsContext";
 import { ThemeContext } from "@/context/ThemeContext";
+import { exportFile, saveFile } from "@/lib/file";
 import {
   cancelAllNotifications,
   requestNotificationPermission,
@@ -236,6 +237,45 @@ export default function SettingsScreen() {
     }
   }
 
+  async function handleExportOpml() {
+    const urls = settings.find((item) => item.key === "rssFeedUrls")?.value;
+    const opml = `<?xml version="1.0" encoding="UTF-8"?>
+    <opml version="2.0">
+      <head>
+        <title>RSS Scroll</title>
+      </head>
+      <body>
+        <outline text="RSS Scroll" title="RSS Scroll">
+          ${urls
+            .map(
+              (url: string) =>
+                `<outline text="${url}" title="${url}" type="rss" xmlUrl="${url}" />`,
+            )
+            .join("\n")}
+        </outline>
+      </body>
+    </opml>`;
+
+    if (Platform.OS === "web") {
+      const blob = new Blob([opml], {
+        type: "application/xml;charset=utf-8",
+      });
+
+      const blobUrl = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = blobUrl;
+      a.download = "rss-scroll.opml";
+
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    } else {
+      const file = await saveFile("rss-scroll.opml", opml);
+      exportFile(file);
+    }
+  }
+
   function launchNotice() {
     if (
       Constants.appOwnership === "expo" ||
@@ -339,12 +379,14 @@ export default function SettingsScreen() {
                   />
                 )}
 
-                <View>
-                  <Button
-                    title={`${t("import")} (OPML)`}
-                    onPress={handleImportOpml}
-                  />
-                </View>
+                <Button
+                  title={`${t("import")} (OPML)`}
+                  onPress={handleImportOpml}
+                />
+                <Button
+                  title={`${t("export")} (OPML)`}
+                  onPress={handleExportOpml}
+                />
 
                 {Array.isArray(setting.value) && setting.value.length > 0 ? (
                   <View style={styles.urlList}>
