@@ -18,12 +18,13 @@ export async function getFile(filename: string): Promise<string> {
   return await file.text();
 }
 
-export async function exportFile(file: File) {
+export async function exportFile(file: File): Promise<Directory | undefined> {
   try {
     const directory = await Directory.pickDirectoryAsync();
     if (!directory.exists) return;
 
     file.copy(directory);
+    return directory;
   } catch (error) {
     console.error(error);
   }

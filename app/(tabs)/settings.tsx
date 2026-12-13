@@ -256,6 +256,7 @@ export default function SettingsScreen() {
       </body>
     </opml>`;
 
+    const fileName = `rss-scroll-export-${new Date().toISOString().replaceAll("/", "-").replaceAll(":", "-")}.opml`;
     if (Platform.OS === "web") {
       const blob = new Blob([opml], {
         type: "application/xml;charset=utf-8",
@@ -265,14 +266,21 @@ export default function SettingsScreen() {
 
       const a = document.createElement("a");
       a.href = blobUrl;
-      a.download = "rss-scroll.opml";
+      a.download = fileName;
 
       document.body.appendChild(a);
       a.click();
       a.remove();
     } else {
-      const file = await saveFile("rss-scroll.opml", opml);
-      exportFile(file);
+      const file = await saveFile(fileName, opml);
+      const directory = await exportFile(file);
+      console.log(directory?.uri);
+      Toast.show({
+        type: "success",
+        text1: t("export"),
+        text2: `${directory?.name}/${fileName}`,
+        position: "bottom",
+      });
     }
   }
 
