@@ -1,6 +1,7 @@
 import UpdateAvailable from "@/components/UpdateAvailable";
 import { SettingsContext } from "@/context/SettingsContext";
 import { ThemeContext } from "@/context/ThemeContext";
+import { exportFile, saveFile } from "@/lib/file";
 import {
   cancelAllNotifications,
   requestNotificationPermission,
@@ -12,7 +13,7 @@ import Constants from "expo-constants";
 import * as Device from "expo-device";
 import * as DocumentPicker from "expo-document-picker";
 import { File } from "expo-file-system";
-import { router, Tabs } from "expo-router";
+import { router, Tabs, useLocalSearchParams } from "expo-router";
 import { openBrowserAsync } from "expo-web-browser";
 import { useContext, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -36,7 +37,8 @@ export default function SettingsScreen() {
   const { t } = useTranslation();
   const { settings, setSettings, saveSettings, resetSettings } =
     useContext(SettingsContext);
-  const [newUrl, setNewUrl] = useState("");
+  const { url, text } = useLocalSearchParams<{ url?: string; text?: string }>();
+  const [newUrl, setNewUrl] = useState(url || text || "");
   const [isCheckingUrl, setIsCheckingUrl] = useState(false);
 
   const c = useContext(ThemeContext);
@@ -236,6 +238,53 @@ export default function SettingsScreen() {
     }
   }
 
+  async function handleExportOpml() {
+    const urls = settings.find((item) => item.key === "rssFeedUrls")?.value;
+    const opml = `<?xml version="1.0" encoding="UTF-8"?>
+    <opml version="2.0">
+      <head>
+        <title>RSS Scroll</title>
+      </head>
+      <body>
+        <outline text="RSS Scroll" title="RSS Scroll">
+          ${urls
+            .map(
+              (url: string) =>
+                `<outline text="${url}" title="${url}" type="rss" xmlUrl="${url}" />`,
+            )
+            .join("\n")}
+        </outline>
+      </body>
+    </opml>`;
+
+    const fileName = `rss-scroll-export-${new Date().toISOString().replaceAll("/", "-").replaceAll(":", "-")}.opml`;
+    if (Platform.OS === "web") {
+      const blob = new Blob([opml], {
+        type: "application/xml;charset=utf-8",
+      });
+
+      const blobUrl = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = blobUrl;
+      a.download = fileName;
+
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    } else {
+      const file = await saveFile(fileName, opml);
+      const directory = await exportFile(file);
+      console.log(directory?.uri);
+      Toast.show({
+        type: "success",
+        text1: t("export"),
+        text2: `${directory?.name}/${fileName}`,
+        position: "bottom",
+      });
+    }
+  }
+
   function launchNotice() {
     if (
       Constants.appOwnership === "expo" ||
@@ -339,12 +388,14 @@ export default function SettingsScreen() {
                   />
                 )}
 
-                <View>
-                  <Button
-                    title={`${t("import")} (OPML)`}
-                    onPress={handleImportOpml}
-                  />
-                </View>
+                <Button
+                  title={`${t("import")} (OPML)`}
+                  onPress={handleImportOpml}
+                />
+                <Button
+                  title={`${t("export")} (OPML)`}
+                  onPress={handleExportOpml}
+                />
 
                 {Array.isArray(setting.value) && setting.value.length > 0 ? (
                   <View style={styles.urlList}>
