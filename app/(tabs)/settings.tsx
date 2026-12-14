@@ -13,7 +13,7 @@ import Constants from "expo-constants";
 import * as Device from "expo-device";
 import * as DocumentPicker from "expo-document-picker";
 import { File } from "expo-file-system";
-import { router, Tabs } from "expo-router";
+import { router, Tabs, useLocalSearchParams } from "expo-router";
 import { openBrowserAsync } from "expo-web-browser";
 import { useContext, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -37,7 +37,8 @@ export default function SettingsScreen() {
   const { t } = useTranslation();
   const { settings, setSettings, saveSettings, resetSettings } =
     useContext(SettingsContext);
-  const [newUrl, setNewUrl] = useState("");
+  const { url } = useLocalSearchParams<{ url: string }>();
+  const [newUrl, setNewUrl] = useState(url || "");
   const [isCheckingUrl, setIsCheckingUrl] = useState(false);
 
   const c = useContext(ThemeContext);

@@ -68,6 +68,15 @@
           }
         }
       ],
+      [
+        "expo-sharing",
+        {
+          "android": {
+            "enabled": true,
+            "singleShareMimeTypes": ["text/plain"]
+          }
+        }
+      ],
       "expo-web-browser",
       "react-native-legal",
       "expo-image",

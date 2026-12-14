@@ -31,5 +31,12 @@
       "platform": "play",
       "id": "com.ryo08271154.rssreels"
     }
-  ]
+  ],
+  "share_target": {
+    "action": "/settings",
+    "method": "GET",
+    "params": {
+      "url": "url"
+    }
+  }
 }

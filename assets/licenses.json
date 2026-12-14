@@ -474,6 +474,11 @@
         "name": "@expo/config",
         "requiredVersion": "~57.0.12",
         "resolvedVersion": "57.0.12"
+      },
+      {
+        "name": "expo-sharing",
+        "requiredVersion": "~57.0.27",
+        "resolvedVersion": "57.0.27"
       }
     ],
     "parentPackageRequiredVersion": "~57.0.12",
@@ -9646,6 +9651,19 @@
     "parentPackageResolvedVersion": "57.0.24",
     "dependencyType": "transitiveDependency"
   },
+  "expo-build-properties@57.0.24": {
+    "name": "expo-build-properties",
+    "author": "650 Industries, Inc.",
+    "content": "The MIT License (MIT)\n\nCopyright (c) 2015-present 650 Industries, Inc. (aka Expo)\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "file": "LICENSE",
+    "description": "Config plugin to customize native build properties on prebuild",
+    "type": "MIT",
+    "url": "https://github.com/expo/expo",
+    "version": "57.0.24",
+    "requiredVersion": "~57.0.24",
+    "parentPackages": [],
+    "dependencyType": "dependency"
+  },
   "expo-device@57.0.2": {
     "name": "expo-device",
     "author": "650 Industries, Inc.",
@@ -11267,6 +11285,19 @@
     "parentPackageRequiredVersion": "~57.0.32",
     "parentPackageResolvedVersion": "57.0.32",
     "dependencyType": "transitiveDependency"
+  },
+  "expo-sharing@57.0.27": {
+    "name": "expo-sharing",
+    "author": "650 Industries, Inc.",
+    "content": "The MIT License (MIT)\n\nCopyright (c) 2015-present 650 Industries, Inc. (aka Expo)\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "file": "LICENSE",
+    "description": "Provides a way to share files directly with other compatible applications.",
+    "type": "MIT",
+    "url": "https://github.com/expo/expo",
+    "version": "57.0.27",
+    "requiredVersion": "~57.0.27",
+    "parentPackages": [],
+    "dependencyType": "dependency"
   },
   "expo-splash-screen@57.0.12": {
     "name": "expo-splash-screen",
