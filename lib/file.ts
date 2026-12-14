@@ -23,7 +23,7 @@ export async function exportFile(file: File): Promise<Directory | undefined> {
     const directory = await Directory.pickDirectoryAsync();
     if (!directory.exists) return;
 
-    file.copy(directory);
+    await file.copy(directory);
     return directory;
   } catch (error) {
     console.error(error);

@@ -37,8 +37,8 @@ export default function SettingsScreen() {
   const { t } = useTranslation();
   const { settings, setSettings, saveSettings, resetSettings } =
     useContext(SettingsContext);
-  const { url } = useLocalSearchParams<{ url: string }>();
-  const [newUrl, setNewUrl] = useState(url || "");
+  const { url, text } = useLocalSearchParams<{ url?: string; text?: string }>();
+  const [newUrl, setNewUrl] = useState(url || text || "");
   const [isCheckingUrl, setIsCheckingUrl] = useState(false);
 
   const c = useContext(ThemeContext);

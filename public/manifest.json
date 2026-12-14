@@ -36,6 +36,7 @@
     "action": "/settings",
     "method": "GET",
     "params": {
+      "text": "text",
       "url": "url"
     }
   }

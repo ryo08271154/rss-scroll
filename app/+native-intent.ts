@@ -10,7 +10,7 @@ export async function redirectSystemPath({
   const payloads = getSharedPayloads();
   try {
     if (new URL(path).hostname === "expo-sharing") {
-      return `/settings?url=${payloads.map((payload) => payload.value)[0]}`;
+      return `/settings?url=${encodeURIComponent(payloads.map((payload) => payload.value)[0])}`;
     }
     return path;
   } catch {
