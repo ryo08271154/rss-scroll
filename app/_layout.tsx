@@ -20,6 +20,7 @@ import {
   ThemeProvider,
 } from "expo-router/react-navigation";
 import { StatusBar } from "expo-status-bar";
+import * as TaskManager from "expo-task-manager";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, useColorScheme } from "react-native";
@@ -61,9 +62,13 @@ export default function RootLayout() {
         return;
       }
 
-      await BackgroundTask.registerTaskAsync("ARTICLE_NOTIFICATIONS_TASK", {
-        minimumInterval: 360,
-      });
+      if (
+        !(await TaskManager.isTaskRegisteredAsync("ARTICLE_NOTIFICATIONS_TASK"))
+      ) {
+        await BackgroundTask.registerTaskAsync("ARTICLE_NOTIFICATIONS_TASK", {
+          minimumInterval: 120,
+        });
+      }
     })();
   }, []);
 
@@ -101,6 +106,7 @@ export default function RootLayout() {
                     options={{ title: t("settingCategoryCustomizationName") }}
                   />
                   <Stack.Screen name="article-list" />
+                  <Stack.Screen name="labs" options={{ headerShown: false }} />
                   <Stack.Screen name="licenses" />
                 </Stack>
                 <StatusBar style="auto" />

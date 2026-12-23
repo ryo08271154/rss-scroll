@@ -9,6 +9,7 @@ import {
 import { clearCachedRssItems, fetchRss, parseXml } from "@/lib/rss";
 import { reloadAppAsync } from "expo";
 import * as Application from "expo-application";
+import * as BackgroundTask from "expo-background-task";
 import Constants from "expo-constants";
 import * as Device from "expo-device";
 import * as DocumentPicker from "expo-document-picker";
@@ -80,6 +81,7 @@ export default function SettingsScreen() {
           return;
         }
       } else {
+        await BackgroundTask.unregisterTaskAsync("ARTICLE_NOTIFICATIONS_TASK");
         cancelAllNotifications();
       }
     }
@@ -241,21 +243,22 @@ export default function SettingsScreen() {
   async function handleExportOpml() {
     const urls = settings.find((item) => item.key === "rssFeedUrls")?.value;
     const opml = `<?xml version="1.0" encoding="UTF-8"?>
-    <opml version="2.0">
-      <head>
-        <title>RSS Scroll</title>
-      </head>
-      <body>
-        <outline text="RSS Scroll" title="RSS Scroll">
-          ${urls
-            .map(
-              (url: string) =>
-                `<outline text="${url}" title="${url}" type="rss" xmlUrl="${url}" />`,
-            )
-            .join("\n")}
-        </outline>
-      </body>
-    </opml>`;
+<opml version="2.0">
+  <head>
+    <title>RSS Scroll</title>
+  </head>
+  <body>
+    <outline text="RSS Scroll" title="RSS Scroll">
+      ${urls
+        .map(
+          (url: string) =>
+            `<outline text="${url}" title="${url}" type="rss" xmlUrl="${url}" />`,
+        )
+        // 改行してインデントを揃える
+        .join("\n      ")}
+    </outline>
+  </body>
+</opml>`;
 
     const fileName = `rss-scroll-export-${new Date().toISOString().replaceAll("/", "-").replaceAll(":", "-")}.opml`;
     if (Platform.OS === "web") {
@@ -275,7 +278,6 @@ export default function SettingsScreen() {
     } else {
       const file = await saveFile(fileName, opml);
       const directory = await exportFile(file);
-      console.log(directory?.uri);
       Toast.show({
         type: "success",
         text1: t("export"),
@@ -422,6 +424,8 @@ export default function SettingsScreen() {
           </View>
         );
       })}
+      {__DEV__ && <Button title="Labs" onPress={() => router.push("/labs")} />}
+
       {!Platform.isTV && Device.brand !== "oculus" && Platform.OS !== "web" && (
         <Button
           title={t("languageSettings")}
