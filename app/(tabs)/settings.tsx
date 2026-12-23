@@ -9,6 +9,7 @@ import {
 import { clearCachedRssItems, fetchRss, parseXml } from "@/lib/rss";
 import { reloadAppAsync } from "expo";
 import * as Application from "expo-application";
+import * as BackgroundTask from "expo-background-task";
 import Constants from "expo-constants";
 import * as Device from "expo-device";
 import * as DocumentPicker from "expo-document-picker";
@@ -80,6 +81,7 @@ export default function SettingsScreen() {
           return;
         }
       } else {
+        await BackgroundTask.unregisterTaskAsync("ARTICLE_NOTIFICATIONS_TASK");
         cancelAllNotifications();
       }
     }

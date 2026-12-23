@@ -27,7 +27,7 @@ TaskManager.defineTask("ARTICLE_NOTIFICATIONS_TASK", async () => {
       return BackgroundTask.BackgroundTaskResult.Success;
     }
 
-    const articles = await getRssArticles(true, settings);
+    const articles = await getRssArticles(false, settings);
     const viewedArticleIds = await getViewedArticleIds();
 
     if (!articles || articles.length === 0) {
