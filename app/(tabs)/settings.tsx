@@ -276,7 +276,6 @@ export default function SettingsScreen() {
     } else {
       const file = await saveFile(fileName, opml);
       const directory = await exportFile(file);
-      console.log(directory?.uri);
       Toast.show({
         type: "success",
         text1: t("export"),
@@ -423,6 +422,8 @@ export default function SettingsScreen() {
           </View>
         );
       })}
+      {__DEV__ && <Button title="Labs" onPress={() => router.push("/labs")} />}
+
       {!Platform.isTV && Device.brand !== "oculus" && Platform.OS !== "web" && (
         <Button
           title={t("languageSettings")}
