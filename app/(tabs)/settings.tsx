@@ -14,6 +14,7 @@ import Constants from "expo-constants";
 import * as Device from "expo-device";
 import * as DocumentPicker from "expo-document-picker";
 import { File } from "expo-file-system";
+import * as Haptics from "expo-haptics";
 import { router, Tabs, useLocalSearchParams } from "expo-router";
 import { openBrowserAsync } from "expo-web-browser";
 import { useContext, useEffect, useState } from "react";
@@ -357,6 +358,11 @@ export default function SettingsScreen() {
               <Switch
                 value={setting.value}
                 onValueChange={(newValue) => {
+                  Haptics.performAndroidHapticsAsync(
+                    newValue === true
+                      ? Haptics.AndroidHaptics.Toggle_On
+                      : Haptics.AndroidHaptics.Toggle_Off,
+                  );
                   handleChange(setting.key, newValue);
                 }}
               />

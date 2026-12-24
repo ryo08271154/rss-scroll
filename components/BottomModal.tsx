@@ -1,4 +1,5 @@
-import React from "react";
+import * as Haptics from "expo-haptics";
+import React, { useEffect } from "react";
 import { Modal, Pressable, StyleProp, ViewStyle } from "react-native";
 
 type BottomModalProps = {
@@ -16,6 +17,14 @@ export default function BottomModal({
   overlayStyle,
   contentStyle,
 }: BottomModalProps) {
+  useEffect(() => {
+    if (visible) {
+      Haptics.performAndroidHapticsAsync(Haptics.AndroidHaptics.Gesture_Start);
+    } else {
+      Haptics.performAndroidHapticsAsync(Haptics.AndroidHaptics.Gesture_End);
+    }
+  }, [visible]);
+
   return (
     <Modal
       animationType="slide"

@@ -2,6 +2,7 @@ import { SettingsContext } from "@/context/SettingsContext";
 import { getCategories, getRssArticles } from "@/lib/rss";
 import { Category } from "@/types/categories";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import * as Haptics from "expo-haptics";
 import { useContext, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FlatList, Platform, StyleSheet } from "react-native";
@@ -62,6 +63,9 @@ export default function CategoryPicker({
           category={item.name}
           selected={selectedCategory.name === item.name}
           onPress={() => {
+            Haptics.performAndroidHapticsAsync(
+              Haptics.AndroidHaptics.Segment_Tick,
+            );
             setSelectedCategory(item);
           }}
         />

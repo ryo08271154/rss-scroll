@@ -1,10 +1,12 @@
 import { SettingsContext } from "@/context/SettingsContext";
+import * as Haptics from "expo-haptics";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { openBrowserAsync } from "expo-web-browser";
 import { useContext, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, Linking, Platform, Text } from "react-native";
 import { WebView, WebViewNavigation } from "react-native-webview";
+
 export default function ReaderScreen() {
   const router = useRouter();
   const { t } = useTranslation();
@@ -15,6 +17,8 @@ export default function ReaderScreen() {
     useContext(SettingsContext);
 
   useEffect(() => {
+    Haptics.performAndroidHapticsAsync(Haptics.AndroidHaptics.Context_Click);
+
     if (!url) {
       router.back();
       return;

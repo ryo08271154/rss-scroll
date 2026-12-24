@@ -2,6 +2,7 @@ import ArticleFlatList from "@/components/ArticleFlatList";
 import { SettingsContext } from "@/context/SettingsContext";
 import { getRssArticles } from "@/lib/rss";
 import { Article } from "@/types/article";
+import * as Haptics from "expo-haptics";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useContext, useEffect, useState } from "react";
 import {
@@ -33,6 +34,7 @@ export default function ArticleListScreen() {
     .runOnJS(true)
     .direction(Directions.RIGHT)
     .onEnd(() => {
+      Haptics.performAndroidHapticsAsync(Haptics.AndroidHaptics.Gesture_End);
       router.back();
     });
 
