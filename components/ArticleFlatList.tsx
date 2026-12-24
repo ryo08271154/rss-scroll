@@ -1,5 +1,6 @@
 import ArticleCard from "@/components/ArticleCard";
 import { Article } from "@/types/article";
+import * as Haptics from "expo-haptics";
 import { useNavigation } from "expo-router";
 import { useEffect, useRef } from "react";
 import { FlatList, RefreshControl, useWindowDimensions } from "react-native";
@@ -43,7 +44,25 @@ export default function ArticleFlatList({
       renderItem={({ item }) => <ArticleCard article={item} />}
       refreshControl={
         onRefresh && (
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={async () => {
+              Haptics.performAndroidHapticsAsync(
+                Haptics.AndroidHaptics.Gesture_Start,
+              );
+              try {
+                await onRefresh();
+
+                Haptics.performAndroidHapticsAsync(
+                  Haptics.AndroidHaptics.Confirm,
+                );
+              } catch {
+                Haptics.performAndroidHapticsAsync(
+                  Haptics.AndroidHaptics.Reject,
+                );
+              }
+            }}
+          />
         )
       }
       ref={flatListRef}

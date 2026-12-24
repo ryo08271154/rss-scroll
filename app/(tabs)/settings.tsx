@@ -14,6 +14,7 @@ import Constants from "expo-constants";
 import * as Device from "expo-device";
 import * as DocumentPicker from "expo-document-picker";
 import { File } from "expo-file-system";
+import * as Haptics from "expo-haptics";
 import { router, Tabs, useLocalSearchParams } from "expo-router";
 import { openBrowserAsync } from "expo-web-browser";
 import { useContext, useEffect, useState } from "react";
@@ -278,12 +279,14 @@ export default function SettingsScreen() {
     } else {
       const file = await saveFile(fileName, opml);
       const directory = await exportFile(file);
-      Toast.show({
-        type: "success",
-        text1: t("export"),
-        text2: `${directory?.name}/${fileName}`,
-        position: "bottom",
-      });
+      if (directory) {
+        Toast.show({
+          type: "success",
+          text1: t("export"),
+          text2: `${directory?.name}/${fileName}`,
+          position: "bottom",
+        });
+      }
     }
   }
 
@@ -357,6 +360,11 @@ export default function SettingsScreen() {
               <Switch
                 value={setting.value}
                 onValueChange={(newValue) => {
+                  Haptics.performAndroidHapticsAsync(
+                    newValue === true
+                      ? Haptics.AndroidHaptics.Toggle_On
+                      : Haptics.AndroidHaptics.Toggle_Off,
+                  );
                   handleChange(setting.key, newValue);
                 }}
               />

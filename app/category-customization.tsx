@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import {
   Button,
   Modal,
+  Platform,
   StyleSheet,
   Text,
   TextInput,
@@ -114,8 +115,8 @@ export default function CategoryCustomizationScreen() {
       </Modal>
 
       <DraggableFlatList
-        style={{ flex: 1 }}
-        containerStyle={{ flex: 1 }}
+        style={Platform.OS === "web" ? { flex: 1 } : undefined}
+        containerStyle={Platform.OS === "web" ? { flex: 1 } : undefined}
         data={categories}
         keyExtractor={(item: Category) => item.name}
         renderItem={({ item, drag, isActive }) => (

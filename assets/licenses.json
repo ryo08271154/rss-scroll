@@ -1,4 +1,608 @@
 {
+  "@expo/ui@57.0.26": {
+    "name": "@expo/ui",
+    "author": "650 Industries, Inc.",
+    "description": "A collection of UI components",
+    "type": "MIT",
+    "url": "https://github.com/expo/expo",
+    "version": "57.0.26",
+    "requiredVersion": "~57.0.26",
+    "parentPackages": [
+      {
+        "name": "expo-router",
+        "requiredVersion": "~57.0.32",
+        "resolvedVersion": "57.0.32"
+      }
+    ],
+    "dependencyType": "dependency"
+  },
+  "sf-symbols-typescript@2.2.0": {
+    "name": "sf-symbols-typescript",
+    "author": "Fernando Rojo",
+    "content": "MIT License\n\nCopyright (c) 2023 Fernando Rojo\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
+    "file": "LICENSE",
+    "type": "MIT",
+    "url": "https://github.com/nandorojo/typescript-sf-symbols",
+    "version": "2.2.0",
+    "requiredVersion": "^2.1.0",
+    "parentPackages": [
+      {
+        "name": "@expo/ui",
+        "requiredVersion": "~57.0.26",
+        "resolvedVersion": "57.0.26"
+      },
+      {
+        "name": "expo-image",
+        "requiredVersion": "~57.0.5",
+        "resolvedVersion": "57.0.5"
+      },
+      {
+        "name": "expo-symbols",
+        "requiredVersion": "^57.0.3",
+        "resolvedVersion": "57.0.3"
+      }
+    ],
+    "parentPackageRequiredVersion": "~57.0.26",
+    "parentPackageResolvedVersion": "57.0.26",
+    "dependencyType": "transitiveDependency"
+  },
+  "vaul@1.1.2": {
+    "name": "vaul",
+    "author": "Emil Kowalski <e@emilkowal.ski>",
+    "content": "MIT License\n\nCopyright (c) 2023 Emil Kowalski\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n",
+    "file": "LICENSE.md",
+    "description": "Drawer component for React.",
+    "type": "MIT",
+    "url": "https://github.com/emilkowalski/vaul",
+    "version": "1.1.2",
+    "requiredVersion": "^1.1.2",
+    "parentPackages": [
+      {
+        "name": "@expo/ui",
+        "requiredVersion": "~57.0.26",
+        "resolvedVersion": "57.0.26"
+      }
+    ],
+    "parentPackageRequiredVersion": "~57.0.26",
+    "parentPackageResolvedVersion": "57.0.26",
+    "dependencyType": "transitiveDependency"
+  },
+  "@radix-ui/react-dialog@1.3.2": {
+    "name": "@radix-ui/react-dialog",
+    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "file": "LICENSE",
+    "type": "MIT",
+    "url": "https://github.com/radix-ui/primitives",
+    "version": "1.3.2",
+    "requiredVersion": "^1.1.1",
+    "parentPackages": [
+      {
+        "name": "vaul",
+        "requiredVersion": "^1.1.2",
+        "resolvedVersion": "1.1.2"
+      }
+    ],
+    "parentPackageRequiredVersion": "^1.1.2",
+    "parentPackageResolvedVersion": "1.1.2",
+    "dependencyType": "transitiveDependency"
+  },
+  "react-remove-scroll@2.7.2": {
+    "name": "react-remove-scroll",
+    "author": "Anton Korzunov <thekashey@gmail.com>",
+    "content": "MIT License\n\nCopyright (c) 2017 Anton Korzunov\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "file": "LICENSE",
+    "description": "Disables scroll outside of `children` node.",
+    "type": "MIT",
+    "url": "https://github.com/theKashey/react-remove-scroll",
+    "version": "2.7.2",
+    "requiredVersion": "^2.7.2",
+    "parentPackages": [
+      {
+        "name": "@radix-ui/react-dialog",
+        "requiredVersion": "^1.1.1",
+        "resolvedVersion": "1.3.2"
+      }
+    ],
+    "parentPackageRequiredVersion": "^1.1.1",
+    "parentPackageResolvedVersion": "1.3.2",
+    "dependencyType": "transitiveDependency"
+  },
+  "react-remove-scroll-bar@2.3.8": {
+    "name": "react-remove-scroll-bar",
+    "author": "Anton Korzunov <thekashey@gmail.com>",
+    "description": "Removes body scroll without content _shake_",
+    "type": "MIT",
+    "url": "https://github.com/theKashey/react-remove-scroll-bar",
+    "version": "2.3.8",
+    "requiredVersion": "^2.3.7",
+    "parentPackages": [
+      {
+        "name": "react-remove-scroll",
+        "requiredVersion": "^2.7.2",
+        "resolvedVersion": "2.7.2"
+      }
+    ],
+    "parentPackageRequiredVersion": "^2.7.2",
+    "parentPackageResolvedVersion": "2.7.2",
+    "dependencyType": "transitiveDependency"
+  },
+  "react-style-singleton@2.2.3": {
+    "name": "react-style-singleton",
+    "author": "Anton Korzunov (thekashey@gmail.com)",
+    "content": "MIT License\n\nCopyright (c) 2017 Anton Korzunov\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "file": "LICENSE",
+    "description": "Just create a single stylesheet...",
+    "type": "MIT",
+    "url": "https://github.com/theKashey/react-style-singleton",
+    "version": "2.2.3",
+    "requiredVersion": "^2.2.2",
+    "parentPackages": [
+      {
+        "name": "react-remove-scroll-bar",
+        "requiredVersion": "^2.3.7",
+        "resolvedVersion": "2.3.8"
+      },
+      {
+        "name": "react-remove-scroll",
+        "requiredVersion": "^2.7.2",
+        "resolvedVersion": "2.7.2"
+      }
+    ],
+    "parentPackageRequiredVersion": "^2.3.7",
+    "parentPackageResolvedVersion": "2.3.8",
+    "dependencyType": "transitiveDependency"
+  },
+  "tslib@2.8.1": {
+    "name": "tslib",
+    "author": "Microsoft Corp.",
+    "description": "Runtime library for TypeScript helper functions",
+    "type": "0BSD",
+    "url": "https://github.com/Microsoft/tslib",
+    "version": "2.8.1",
+    "requiredVersion": "^2.0.0",
+    "parentPackages": [
+      {
+        "name": "react-style-singleton",
+        "requiredVersion": "^2.2.2",
+        "resolvedVersion": "2.2.3"
+      },
+      {
+        "name": "react-remove-scroll",
+        "requiredVersion": "^2.7.2",
+        "resolvedVersion": "2.7.2"
+      },
+      {
+        "name": "@swc/helpers",
+        "requiredVersion": "0.5.23",
+        "resolvedVersion": "0.5.23"
+      }
+    ],
+    "parentPackageRequiredVersion": "^2.2.2",
+    "parentPackageResolvedVersion": "2.2.3",
+    "dependencyType": "transitiveDependency"
+  },
+  "get-nonce@1.0.1": {
+    "name": "get-nonce",
+    "author": "Anton Korzunov <thekashey@gmail.com>",
+    "content": "MIT License\n\nCopyright (c) 2020 Anton Korzunov\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "file": "LICENSE",
+    "description": "returns nonce",
+    "type": "MIT",
+    "url": "https://github.com/theKashey/get-nonce",
+    "version": "1.0.1",
+    "requiredVersion": "^1.0.0",
+    "parentPackages": [
+      {
+        "name": "react-style-singleton",
+        "requiredVersion": "^2.2.2",
+        "resolvedVersion": "2.2.3"
+      }
+    ],
+    "parentPackageRequiredVersion": "^2.2.2",
+    "parentPackageResolvedVersion": "2.2.3",
+    "dependencyType": "transitiveDependency"
+  },
+  "use-callback-ref@1.3.3": {
+    "name": "use-callback-ref",
+    "author": "theKashey <thekashey@gmail.com>",
+    "content": "MIT License\n\nCopyright (c) 2017 Anton Korzunov\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "file": "LICENSE",
+    "description": "The same useRef, but with callback",
+    "type": "MIT",
+    "url": "https://github.com/theKashey/use-callback-ref/",
+    "version": "1.3.3",
+    "requiredVersion": "^1.3.3",
+    "parentPackages": [
+      {
+        "name": "react-remove-scroll",
+        "requiredVersion": "^2.7.2",
+        "resolvedVersion": "2.7.2"
+      }
+    ],
+    "parentPackageRequiredVersion": "^2.7.2",
+    "parentPackageResolvedVersion": "2.7.2",
+    "dependencyType": "transitiveDependency"
+  },
+  "use-sidecar@1.1.3": {
+    "name": "use-sidecar",
+    "author": "theKashey <thekashey@gmail.com>",
+    "content": "MIT License\n\nCopyright (c) 2017 Anton Korzunov\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "file": "LICENSE",
+    "description": "Sidecar code splitting utils",
+    "type": "MIT",
+    "url": "https://github.com/theKashey/use-sidecar",
+    "version": "1.1.3",
+    "requiredVersion": "^1.1.3",
+    "parentPackages": [
+      {
+        "name": "react-remove-scroll",
+        "requiredVersion": "^2.7.2",
+        "resolvedVersion": "2.7.2"
+      }
+    ],
+    "parentPackageRequiredVersion": "^2.7.2",
+    "parentPackageResolvedVersion": "2.7.2",
+    "dependencyType": "transitiveDependency"
+  },
+  "detect-node-es@1.1.0": {
+    "name": "detect-node-es",
+    "author": "Ilya Kantor",
+    "content": "MIT License\n\nCopyright (c) 2017 Ilya Kantor\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "file": "LICENSE",
+    "description": "Detect Node.JS (as opposite to browser environment). ESM modification",
+    "type": "MIT",
+    "url": "https://github.com/thekashey/detect-node",
+    "version": "1.1.0",
+    "requiredVersion": "^1.1.0",
+    "parentPackages": [
+      {
+        "name": "use-sidecar",
+        "requiredVersion": "^1.1.3",
+        "resolvedVersion": "1.1.3"
+      }
+    ],
+    "parentPackageRequiredVersion": "^1.1.3",
+    "parentPackageResolvedVersion": "1.1.3",
+    "dependencyType": "transitiveDependency"
+  },
+  "@radix-ui/env-check@0.0.2": {
+    "name": "@radix-ui/env-check",
+    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "file": "LICENSE",
+    "type": "MIT",
+    "url": "https://github.com/radix-ui/primitives",
+    "version": "0.0.2",
+    "requiredVersion": "0.0.2",
+    "parentPackages": [
+      {
+        "name": "@radix-ui/react-dialog",
+        "requiredVersion": "^1.1.1",
+        "resolvedVersion": "1.3.2"
+      }
+    ],
+    "parentPackageRequiredVersion": "^1.1.1",
+    "parentPackageResolvedVersion": "1.3.2",
+    "dependencyType": "transitiveDependency"
+  },
+  "@radix-ui/primitive@1.2.1": {
+    "name": "@radix-ui/primitive",
+    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "file": "LICENSE",
+    "type": "MIT",
+    "url": "https://github.com/radix-ui/primitives",
+    "version": "1.2.1",
+    "requiredVersion": "1.2.1",
+    "parentPackages": [
+      {
+        "name": "@radix-ui/react-dialog",
+        "requiredVersion": "^1.1.1",
+        "resolvedVersion": "1.3.2"
+      }
+    ],
+    "parentPackageRequiredVersion": "^1.1.1",
+    "parentPackageResolvedVersion": "1.3.2",
+    "dependencyType": "transitiveDependency"
+  },
+  "@radix-ui/react-context@1.3.1": {
+    "name": "@radix-ui/react-context",
+    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "file": "LICENSE",
+    "type": "MIT",
+    "url": "https://github.com/radix-ui/primitives",
+    "version": "1.3.1",
+    "requiredVersion": "1.3.1",
+    "parentPackages": [
+      {
+        "name": "@radix-ui/react-dialog",
+        "requiredVersion": "^1.1.1",
+        "resolvedVersion": "1.3.2"
+      }
+    ],
+    "parentPackageRequiredVersion": "^1.1.1",
+    "parentPackageResolvedVersion": "1.3.2",
+    "dependencyType": "transitiveDependency"
+  },
+  "@radix-ui/react-dismissable-layer@1.2.2": {
+    "name": "@radix-ui/react-dismissable-layer",
+    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "file": "LICENSE",
+    "type": "MIT",
+    "url": "https://github.com/radix-ui/primitives",
+    "version": "1.2.2",
+    "requiredVersion": "1.2.2",
+    "parentPackages": [
+      {
+        "name": "@radix-ui/react-dialog",
+        "requiredVersion": "^1.1.1",
+        "resolvedVersion": "1.3.2"
+      }
+    ],
+    "parentPackageRequiredVersion": "^1.1.1",
+    "parentPackageResolvedVersion": "1.3.2",
+    "dependencyType": "transitiveDependency"
+  },
+  "@radix-ui/react-compose-refs@1.1.6": {
+    "name": "@radix-ui/react-compose-refs",
+    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "file": "LICENSE",
+    "type": "MIT",
+    "url": "https://github.com/radix-ui/primitives",
+    "version": "1.1.6",
+    "requiredVersion": "1.1.6",
+    "parentPackages": [
+      {
+        "name": "@radix-ui/react-dismissable-layer",
+        "requiredVersion": "1.2.2",
+        "resolvedVersion": "1.2.2"
+      }
+    ],
+    "parentPackageRequiredVersion": "1.2.2",
+    "parentPackageResolvedVersion": "1.2.2",
+    "dependencyType": "transitiveDependency"
+  },
+  "@radix-ui/react-primitive@2.2.1": {
+    "name": "@radix-ui/react-primitive",
+    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "file": "LICENSE",
+    "type": "MIT",
+    "url": "https://github.com/radix-ui/primitives",
+    "version": "2.2.1",
+    "requiredVersion": "2.2.1",
+    "parentPackages": [
+      {
+        "name": "@radix-ui/react-dismissable-layer",
+        "requiredVersion": "1.2.2",
+        "resolvedVersion": "1.2.2"
+      }
+    ],
+    "parentPackageRequiredVersion": "1.2.2",
+    "parentPackageResolvedVersion": "1.2.2",
+    "dependencyType": "transitiveDependency"
+  },
+  "@radix-ui/react-slot@1.3.3": {
+    "name": "@radix-ui/react-slot",
+    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "file": "LICENSE",
+    "type": "MIT",
+    "url": "https://github.com/radix-ui/primitives",
+    "version": "1.3.3",
+    "requiredVersion": "1.5.1",
+    "parentPackages": [
+      {
+        "name": "@radix-ui/react-primitive",
+        "requiredVersion": "2.2.1",
+        "resolvedVersion": "2.2.1"
+      },
+      {
+        "name": "expo-router",
+        "requiredVersion": "~57.0.32",
+        "resolvedVersion": "57.0.32"
+      },
+      {
+        "name": "@radix-ui/react-primitive",
+        "requiredVersion": "2.1.10",
+        "resolvedVersion": "2.1.10"
+      }
+    ],
+    "parentPackageRequiredVersion": "2.2.1",
+    "parentPackageResolvedVersion": "2.2.1",
+    "dependencyType": "transitiveDependency"
+  },
+  "@radix-ui/react-compose-refs@1.1.5": {
+    "name": "@radix-ui/react-compose-refs",
+    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "file": "LICENSE",
+    "type": "MIT",
+    "url": "https://github.com/radix-ui/primitives",
+    "version": "1.1.5",
+    "requiredVersion": "1.1.5",
+    "parentPackages": [
+      {
+        "name": "@radix-ui/react-slot",
+        "requiredVersion": "1.5.1",
+        "resolvedVersion": "1.3.3"
+      }
+    ],
+    "parentPackageRequiredVersion": "1.5.1",
+    "parentPackageResolvedVersion": "1.3.3",
+    "dependencyType": "transitiveDependency"
+  },
+  "@radix-ui/react-use-callback-ref@1.1.6": {
+    "name": "@radix-ui/react-use-callback-ref",
+    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "file": "LICENSE",
+    "type": "MIT",
+    "url": "https://github.com/radix-ui/primitives",
+    "version": "1.1.6",
+    "requiredVersion": "1.1.6",
+    "parentPackages": [
+      {
+        "name": "@radix-ui/react-dismissable-layer",
+        "requiredVersion": "1.2.2",
+        "resolvedVersion": "1.2.2"
+      }
+    ],
+    "parentPackageRequiredVersion": "1.2.2",
+    "parentPackageResolvedVersion": "1.2.2",
+    "dependencyType": "transitiveDependency"
+  },
+  "@radix-ui/react-use-layout-effect@1.1.4": {
+    "name": "@radix-ui/react-use-layout-effect",
+    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "file": "LICENSE",
+    "type": "MIT",
+    "url": "https://github.com/radix-ui/primitives",
+    "version": "1.1.4",
+    "requiredVersion": "1.1.5",
+    "parentPackages": [
+      {
+        "name": "@radix-ui/react-use-callback-ref",
+        "requiredVersion": "1.1.6",
+        "resolvedVersion": "1.1.6"
+      },
+      {
+        "name": "@radix-ui/react-id",
+        "requiredVersion": "1.1.4",
+        "resolvedVersion": "1.1.4"
+      }
+    ],
+    "parentPackageRequiredVersion": "1.1.6",
+    "parentPackageResolvedVersion": "1.1.6",
+    "dependencyType": "transitiveDependency"
+  },
+  "@radix-ui/react-use-effect-event@0.0.6": {
+    "name": "@radix-ui/react-use-effect-event",
+    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "file": "LICENSE",
+    "type": "MIT",
+    "url": "https://github.com/radix-ui/primitives",
+    "version": "0.0.6",
+    "requiredVersion": "0.0.6",
+    "parentPackages": [
+      {
+        "name": "@radix-ui/react-dismissable-layer",
+        "requiredVersion": "1.2.2",
+        "resolvedVersion": "1.2.2"
+      }
+    ],
+    "parentPackageRequiredVersion": "1.2.2",
+    "parentPackageResolvedVersion": "1.2.2",
+    "dependencyType": "transitiveDependency"
+  },
+  "@radix-ui/react-focus-guards@1.2.1": {
+    "name": "@radix-ui/react-focus-guards",
+    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "file": "LICENSE",
+    "type": "MIT",
+    "url": "https://github.com/radix-ui/primitives",
+    "version": "1.2.1",
+    "requiredVersion": "1.2.1",
+    "parentPackages": [
+      {
+        "name": "@radix-ui/react-dialog",
+        "requiredVersion": "^1.1.1",
+        "resolvedVersion": "1.3.2"
+      }
+    ],
+    "parentPackageRequiredVersion": "^1.1.1",
+    "parentPackageResolvedVersion": "1.3.2",
+    "dependencyType": "transitiveDependency"
+  },
+  "@radix-ui/react-focus-scope@1.3.2": {
+    "name": "@radix-ui/react-focus-scope",
+    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "file": "LICENSE",
+    "type": "MIT",
+    "url": "https://github.com/radix-ui/primitives",
+    "version": "1.3.2",
+    "requiredVersion": "1.3.2",
+    "parentPackages": [
+      {
+        "name": "@radix-ui/react-dialog",
+        "requiredVersion": "^1.1.1",
+        "resolvedVersion": "1.3.2"
+      }
+    ],
+    "parentPackageRequiredVersion": "^1.1.1",
+    "parentPackageResolvedVersion": "1.3.2",
+    "dependencyType": "transitiveDependency"
+  },
+  "@radix-ui/react-portal@1.2.1": {
+    "name": "@radix-ui/react-portal",
+    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "file": "LICENSE",
+    "type": "MIT",
+    "url": "https://github.com/radix-ui/primitives",
+    "version": "1.2.1",
+    "requiredVersion": "1.2.1",
+    "parentPackages": [
+      {
+        "name": "@radix-ui/react-dialog",
+        "requiredVersion": "^1.1.1",
+        "resolvedVersion": "1.3.2"
+      }
+    ],
+    "parentPackageRequiredVersion": "^1.1.1",
+    "parentPackageResolvedVersion": "1.3.2",
+    "dependencyType": "transitiveDependency"
+  },
+  "@radix-ui/react-id@1.1.5": {
+    "name": "@radix-ui/react-id",
+    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "file": "LICENSE",
+    "type": "MIT",
+    "url": "https://github.com/radix-ui/primitives",
+    "version": "1.1.5",
+    "requiredVersion": "1.1.5",
+    "parentPackages": [
+      {
+        "name": "@radix-ui/react-dialog",
+        "requiredVersion": "^1.1.1",
+        "resolvedVersion": "1.3.2"
+      }
+    ],
+    "parentPackageRequiredVersion": "^1.1.1",
+    "parentPackageResolvedVersion": "1.3.2",
+    "dependencyType": "transitiveDependency"
+  },
+  "@radix-ui/react-presence@1.1.12": {
+    "name": "@radix-ui/react-presence",
+    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "file": "LICENSE",
+    "type": "MIT",
+    "url": "https://github.com/radix-ui/primitives",
+    "version": "1.1.12",
+    "requiredVersion": "1.1.12",
+    "parentPackages": [
+      {
+        "name": "@radix-ui/react-dialog",
+        "requiredVersion": "^1.1.1",
+        "resolvedVersion": "1.3.2"
+      }
+    ],
+    "parentPackageRequiredVersion": "^1.1.1",
+    "parentPackageResolvedVersion": "1.3.2",
+    "dependencyType": "transitiveDependency"
+  },
+  "@radix-ui/react-use-controllable-state@1.3.1": {
+    "name": "@radix-ui/react-use-controllable-state",
+    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "file": "LICENSE",
+    "type": "MIT",
+    "url": "https://github.com/radix-ui/primitives",
+    "version": "1.3.1",
+    "requiredVersion": "1.3.1",
+    "parentPackages": [
+      {
+        "name": "@radix-ui/react-dialog",
+        "requiredVersion": "^1.1.1",
+        "resolvedVersion": "1.3.2"
+      }
+    ],
+    "parentPackageRequiredVersion": "^1.1.1",
+    "parentPackageResolvedVersion": "1.3.2",
+    "dependencyType": "transitiveDependency"
+  },
   "@react-native-async-storage/async-storage@2.2.0": {
     "name": "@react-native-async-storage/async-storage",
     "author": "Krzysztof Borowy <contact@kborowy.com>",
@@ -9737,36 +10341,6 @@
     "parentPackages": [],
     "dependencyType": "dependency"
   },
-  "sf-symbols-typescript@2.2.0": {
-    "name": "sf-symbols-typescript",
-    "author": "Fernando Rojo",
-    "content": "MIT License\n\nCopyright (c) 2023 Fernando Rojo\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
-    "file": "LICENSE",
-    "type": "MIT",
-    "url": "https://github.com/nandorojo/typescript-sf-symbols",
-    "version": "2.2.0",
-    "requiredVersion": "^2.2.0",
-    "parentPackages": [
-      {
-        "name": "expo-image",
-        "requiredVersion": "~57.0.5",
-        "resolvedVersion": "57.0.5"
-      },
-      {
-        "name": "@expo/ui",
-        "requiredVersion": "^57.0.26",
-        "resolvedVersion": "57.0.26"
-      },
-      {
-        "name": "expo-symbols",
-        "requiredVersion": "^57.0.3",
-        "resolvedVersion": "57.0.3"
-      }
-    ],
-    "parentPackageRequiredVersion": "~57.0.5",
-    "parentPackageResolvedVersion": "57.0.5",
-    "dependencyType": "transitiveDependency"
-  },
   "expo-linear-gradient@57.0.2": {
     "name": "expo-linear-gradient",
     "author": "650 Industries, Inc.",
@@ -9951,582 +10525,6 @@
     ],
     "parentPackageRequiredVersion": "^57.0.19",
     "parentPackageResolvedVersion": "57.0.19",
-    "dependencyType": "transitiveDependency"
-  },
-  "@expo/ui@57.0.26": {
-    "name": "@expo/ui",
-    "author": "650 Industries, Inc.",
-    "description": "A collection of UI components",
-    "type": "MIT",
-    "url": "https://github.com/expo/expo",
-    "version": "57.0.26",
-    "requiredVersion": "^57.0.26",
-    "parentPackages": [
-      {
-        "name": "expo-router",
-        "requiredVersion": "~57.0.32",
-        "resolvedVersion": "57.0.32"
-      }
-    ],
-    "parentPackageRequiredVersion": "~57.0.32",
-    "parentPackageResolvedVersion": "57.0.32",
-    "dependencyType": "transitiveDependency"
-  },
-  "vaul@1.1.2": {
-    "name": "vaul",
-    "author": "Emil Kowalski <e@emilkowal.ski>",
-    "content": "MIT License\n\nCopyright (c) 2023 Emil Kowalski\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n",
-    "file": "LICENSE.md",
-    "description": "Drawer component for React.",
-    "type": "MIT",
-    "url": "https://github.com/emilkowalski/vaul",
-    "version": "1.1.2",
-    "requiredVersion": "^1.1.2",
-    "parentPackages": [
-      {
-        "name": "@expo/ui",
-        "requiredVersion": "^57.0.26",
-        "resolvedVersion": "57.0.26"
-      }
-    ],
-    "parentPackageRequiredVersion": "^57.0.26",
-    "parentPackageResolvedVersion": "57.0.26",
-    "dependencyType": "transitiveDependency"
-  },
-  "@radix-ui/react-dialog@1.3.2": {
-    "name": "@radix-ui/react-dialog",
-    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
-    "file": "LICENSE",
-    "type": "MIT",
-    "url": "https://github.com/radix-ui/primitives",
-    "version": "1.3.2",
-    "requiredVersion": "^1.1.1",
-    "parentPackages": [
-      {
-        "name": "vaul",
-        "requiredVersion": "^1.1.2",
-        "resolvedVersion": "1.1.2"
-      }
-    ],
-    "parentPackageRequiredVersion": "^1.1.2",
-    "parentPackageResolvedVersion": "1.1.2",
-    "dependencyType": "transitiveDependency"
-  },
-  "react-remove-scroll@2.7.2": {
-    "name": "react-remove-scroll",
-    "author": "Anton Korzunov <thekashey@gmail.com>",
-    "content": "MIT License\n\nCopyright (c) 2017 Anton Korzunov\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
-    "file": "LICENSE",
-    "description": "Disables scroll outside of `children` node.",
-    "type": "MIT",
-    "url": "https://github.com/theKashey/react-remove-scroll",
-    "version": "2.7.2",
-    "requiredVersion": "^2.7.2",
-    "parentPackages": [
-      {
-        "name": "@radix-ui/react-dialog",
-        "requiredVersion": "^1.1.1",
-        "resolvedVersion": "1.3.2"
-      }
-    ],
-    "parentPackageRequiredVersion": "^1.1.1",
-    "parentPackageResolvedVersion": "1.3.2",
-    "dependencyType": "transitiveDependency"
-  },
-  "react-remove-scroll-bar@2.3.8": {
-    "name": "react-remove-scroll-bar",
-    "author": "Anton Korzunov <thekashey@gmail.com>",
-    "description": "Removes body scroll without content _shake_",
-    "type": "MIT",
-    "url": "https://github.com/theKashey/react-remove-scroll-bar",
-    "version": "2.3.8",
-    "requiredVersion": "^2.3.7",
-    "parentPackages": [
-      {
-        "name": "react-remove-scroll",
-        "requiredVersion": "^2.7.2",
-        "resolvedVersion": "2.7.2"
-      }
-    ],
-    "parentPackageRequiredVersion": "^2.7.2",
-    "parentPackageResolvedVersion": "2.7.2",
-    "dependencyType": "transitiveDependency"
-  },
-  "react-style-singleton@2.2.3": {
-    "name": "react-style-singleton",
-    "author": "Anton Korzunov (thekashey@gmail.com)",
-    "content": "MIT License\n\nCopyright (c) 2017 Anton Korzunov\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
-    "file": "LICENSE",
-    "description": "Just create a single stylesheet...",
-    "type": "MIT",
-    "url": "https://github.com/theKashey/react-style-singleton",
-    "version": "2.2.3",
-    "requiredVersion": "^2.2.2",
-    "parentPackages": [
-      {
-        "name": "react-remove-scroll-bar",
-        "requiredVersion": "^2.3.7",
-        "resolvedVersion": "2.3.8"
-      },
-      {
-        "name": "react-remove-scroll",
-        "requiredVersion": "^2.7.2",
-        "resolvedVersion": "2.7.2"
-      }
-    ],
-    "parentPackageRequiredVersion": "^2.3.7",
-    "parentPackageResolvedVersion": "2.3.8",
-    "dependencyType": "transitiveDependency"
-  },
-  "tslib@2.8.1": {
-    "name": "tslib",
-    "author": "Microsoft Corp.",
-    "description": "Runtime library for TypeScript helper functions",
-    "type": "0BSD",
-    "url": "https://github.com/Microsoft/tslib",
-    "version": "2.8.1",
-    "requiredVersion": "^2.0.0",
-    "parentPackages": [
-      {
-        "name": "react-style-singleton",
-        "requiredVersion": "^2.2.2",
-        "resolvedVersion": "2.2.3"
-      },
-      {
-        "name": "react-remove-scroll",
-        "requiredVersion": "^2.7.2",
-        "resolvedVersion": "2.7.2"
-      },
-      {
-        "name": "@swc/helpers",
-        "requiredVersion": "0.5.23",
-        "resolvedVersion": "0.5.23"
-      }
-    ],
-    "parentPackageRequiredVersion": "^2.2.2",
-    "parentPackageResolvedVersion": "2.2.3",
-    "dependencyType": "transitiveDependency"
-  },
-  "get-nonce@1.0.1": {
-    "name": "get-nonce",
-    "author": "Anton Korzunov <thekashey@gmail.com>",
-    "content": "MIT License\n\nCopyright (c) 2020 Anton Korzunov\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
-    "file": "LICENSE",
-    "description": "returns nonce",
-    "type": "MIT",
-    "url": "https://github.com/theKashey/get-nonce",
-    "version": "1.0.1",
-    "requiredVersion": "^1.0.0",
-    "parentPackages": [
-      {
-        "name": "react-style-singleton",
-        "requiredVersion": "^2.2.2",
-        "resolvedVersion": "2.2.3"
-      }
-    ],
-    "parentPackageRequiredVersion": "^2.2.2",
-    "parentPackageResolvedVersion": "2.2.3",
-    "dependencyType": "transitiveDependency"
-  },
-  "use-callback-ref@1.3.3": {
-    "name": "use-callback-ref",
-    "author": "theKashey <thekashey@gmail.com>",
-    "content": "MIT License\n\nCopyright (c) 2017 Anton Korzunov\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
-    "file": "LICENSE",
-    "description": "The same useRef, but with callback",
-    "type": "MIT",
-    "url": "https://github.com/theKashey/use-callback-ref/",
-    "version": "1.3.3",
-    "requiredVersion": "^1.3.3",
-    "parentPackages": [
-      {
-        "name": "react-remove-scroll",
-        "requiredVersion": "^2.7.2",
-        "resolvedVersion": "2.7.2"
-      }
-    ],
-    "parentPackageRequiredVersion": "^2.7.2",
-    "parentPackageResolvedVersion": "2.7.2",
-    "dependencyType": "transitiveDependency"
-  },
-  "use-sidecar@1.1.3": {
-    "name": "use-sidecar",
-    "author": "theKashey <thekashey@gmail.com>",
-    "content": "MIT License\n\nCopyright (c) 2017 Anton Korzunov\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
-    "file": "LICENSE",
-    "description": "Sidecar code splitting utils",
-    "type": "MIT",
-    "url": "https://github.com/theKashey/use-sidecar",
-    "version": "1.1.3",
-    "requiredVersion": "^1.1.3",
-    "parentPackages": [
-      {
-        "name": "react-remove-scroll",
-        "requiredVersion": "^2.7.2",
-        "resolvedVersion": "2.7.2"
-      }
-    ],
-    "parentPackageRequiredVersion": "^2.7.2",
-    "parentPackageResolvedVersion": "2.7.2",
-    "dependencyType": "transitiveDependency"
-  },
-  "detect-node-es@1.1.0": {
-    "name": "detect-node-es",
-    "author": "Ilya Kantor",
-    "content": "MIT License\n\nCopyright (c) 2017 Ilya Kantor\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
-    "file": "LICENSE",
-    "description": "Detect Node.JS (as opposite to browser environment). ESM modification",
-    "type": "MIT",
-    "url": "https://github.com/thekashey/detect-node",
-    "version": "1.1.0",
-    "requiredVersion": "^1.1.0",
-    "parentPackages": [
-      {
-        "name": "use-sidecar",
-        "requiredVersion": "^1.1.3",
-        "resolvedVersion": "1.1.3"
-      }
-    ],
-    "parentPackageRequiredVersion": "^1.1.3",
-    "parentPackageResolvedVersion": "1.1.3",
-    "dependencyType": "transitiveDependency"
-  },
-  "@radix-ui/env-check@0.0.2": {
-    "name": "@radix-ui/env-check",
-    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
-    "file": "LICENSE",
-    "type": "MIT",
-    "url": "https://github.com/radix-ui/primitives",
-    "version": "0.0.2",
-    "requiredVersion": "0.0.2",
-    "parentPackages": [
-      {
-        "name": "@radix-ui/react-dialog",
-        "requiredVersion": "^1.1.1",
-        "resolvedVersion": "1.3.2"
-      }
-    ],
-    "parentPackageRequiredVersion": "^1.1.1",
-    "parentPackageResolvedVersion": "1.3.2",
-    "dependencyType": "transitiveDependency"
-  },
-  "@radix-ui/primitive@1.2.1": {
-    "name": "@radix-ui/primitive",
-    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
-    "file": "LICENSE",
-    "type": "MIT",
-    "url": "https://github.com/radix-ui/primitives",
-    "version": "1.2.1",
-    "requiredVersion": "1.2.1",
-    "parentPackages": [
-      {
-        "name": "@radix-ui/react-dialog",
-        "requiredVersion": "^1.1.1",
-        "resolvedVersion": "1.3.2"
-      }
-    ],
-    "parentPackageRequiredVersion": "^1.1.1",
-    "parentPackageResolvedVersion": "1.3.2",
-    "dependencyType": "transitiveDependency"
-  },
-  "@radix-ui/react-context@1.3.1": {
-    "name": "@radix-ui/react-context",
-    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
-    "file": "LICENSE",
-    "type": "MIT",
-    "url": "https://github.com/radix-ui/primitives",
-    "version": "1.3.1",
-    "requiredVersion": "1.3.1",
-    "parentPackages": [
-      {
-        "name": "@radix-ui/react-dialog",
-        "requiredVersion": "^1.1.1",
-        "resolvedVersion": "1.3.2"
-      }
-    ],
-    "parentPackageRequiredVersion": "^1.1.1",
-    "parentPackageResolvedVersion": "1.3.2",
-    "dependencyType": "transitiveDependency"
-  },
-  "@radix-ui/react-dismissable-layer@1.2.2": {
-    "name": "@radix-ui/react-dismissable-layer",
-    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
-    "file": "LICENSE",
-    "type": "MIT",
-    "url": "https://github.com/radix-ui/primitives",
-    "version": "1.2.2",
-    "requiredVersion": "1.2.2",
-    "parentPackages": [
-      {
-        "name": "@radix-ui/react-dialog",
-        "requiredVersion": "^1.1.1",
-        "resolvedVersion": "1.3.2"
-      }
-    ],
-    "parentPackageRequiredVersion": "^1.1.1",
-    "parentPackageResolvedVersion": "1.3.2",
-    "dependencyType": "transitiveDependency"
-  },
-  "@radix-ui/react-compose-refs@1.1.6": {
-    "name": "@radix-ui/react-compose-refs",
-    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
-    "file": "LICENSE",
-    "type": "MIT",
-    "url": "https://github.com/radix-ui/primitives",
-    "version": "1.1.6",
-    "requiredVersion": "1.1.6",
-    "parentPackages": [
-      {
-        "name": "@radix-ui/react-dismissable-layer",
-        "requiredVersion": "1.2.2",
-        "resolvedVersion": "1.2.2"
-      }
-    ],
-    "parentPackageRequiredVersion": "1.2.2",
-    "parentPackageResolvedVersion": "1.2.2",
-    "dependencyType": "transitiveDependency"
-  },
-  "@radix-ui/react-primitive@2.2.1": {
-    "name": "@radix-ui/react-primitive",
-    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
-    "file": "LICENSE",
-    "type": "MIT",
-    "url": "https://github.com/radix-ui/primitives",
-    "version": "2.2.1",
-    "requiredVersion": "2.2.1",
-    "parentPackages": [
-      {
-        "name": "@radix-ui/react-dismissable-layer",
-        "requiredVersion": "1.2.2",
-        "resolvedVersion": "1.2.2"
-      }
-    ],
-    "parentPackageRequiredVersion": "1.2.2",
-    "parentPackageResolvedVersion": "1.2.2",
-    "dependencyType": "transitiveDependency"
-  },
-  "@radix-ui/react-slot@1.3.3": {
-    "name": "@radix-ui/react-slot",
-    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
-    "file": "LICENSE",
-    "type": "MIT",
-    "url": "https://github.com/radix-ui/primitives",
-    "version": "1.3.3",
-    "requiredVersion": "1.5.1",
-    "parentPackages": [
-      {
-        "name": "@radix-ui/react-primitive",
-        "requiredVersion": "2.2.1",
-        "resolvedVersion": "2.2.1"
-      },
-      {
-        "name": "expo-router",
-        "requiredVersion": "~57.0.32",
-        "resolvedVersion": "57.0.32"
-      },
-      {
-        "name": "@radix-ui/react-primitive",
-        "requiredVersion": "2.1.10",
-        "resolvedVersion": "2.1.10"
-      }
-    ],
-    "parentPackageRequiredVersion": "2.2.1",
-    "parentPackageResolvedVersion": "2.2.1",
-    "dependencyType": "transitiveDependency"
-  },
-  "@radix-ui/react-compose-refs@1.1.5": {
-    "name": "@radix-ui/react-compose-refs",
-    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
-    "file": "LICENSE",
-    "type": "MIT",
-    "url": "https://github.com/radix-ui/primitives",
-    "version": "1.1.5",
-    "requiredVersion": "1.1.5",
-    "parentPackages": [
-      {
-        "name": "@radix-ui/react-slot",
-        "requiredVersion": "1.5.1",
-        "resolvedVersion": "1.3.3"
-      }
-    ],
-    "parentPackageRequiredVersion": "1.5.1",
-    "parentPackageResolvedVersion": "1.3.3",
-    "dependencyType": "transitiveDependency"
-  },
-  "@radix-ui/react-use-callback-ref@1.1.6": {
-    "name": "@radix-ui/react-use-callback-ref",
-    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
-    "file": "LICENSE",
-    "type": "MIT",
-    "url": "https://github.com/radix-ui/primitives",
-    "version": "1.1.6",
-    "requiredVersion": "1.1.6",
-    "parentPackages": [
-      {
-        "name": "@radix-ui/react-dismissable-layer",
-        "requiredVersion": "1.2.2",
-        "resolvedVersion": "1.2.2"
-      }
-    ],
-    "parentPackageRequiredVersion": "1.2.2",
-    "parentPackageResolvedVersion": "1.2.2",
-    "dependencyType": "transitiveDependency"
-  },
-  "@radix-ui/react-use-layout-effect@1.1.4": {
-    "name": "@radix-ui/react-use-layout-effect",
-    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
-    "file": "LICENSE",
-    "type": "MIT",
-    "url": "https://github.com/radix-ui/primitives",
-    "version": "1.1.4",
-    "requiredVersion": "1.1.5",
-    "parentPackages": [
-      {
-        "name": "@radix-ui/react-use-callback-ref",
-        "requiredVersion": "1.1.6",
-        "resolvedVersion": "1.1.6"
-      },
-      {
-        "name": "@radix-ui/react-id",
-        "requiredVersion": "1.1.4",
-        "resolvedVersion": "1.1.4"
-      }
-    ],
-    "parentPackageRequiredVersion": "1.1.6",
-    "parentPackageResolvedVersion": "1.1.6",
-    "dependencyType": "transitiveDependency"
-  },
-  "@radix-ui/react-use-effect-event@0.0.6": {
-    "name": "@radix-ui/react-use-effect-event",
-    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
-    "file": "LICENSE",
-    "type": "MIT",
-    "url": "https://github.com/radix-ui/primitives",
-    "version": "0.0.6",
-    "requiredVersion": "0.0.6",
-    "parentPackages": [
-      {
-        "name": "@radix-ui/react-dismissable-layer",
-        "requiredVersion": "1.2.2",
-        "resolvedVersion": "1.2.2"
-      }
-    ],
-    "parentPackageRequiredVersion": "1.2.2",
-    "parentPackageResolvedVersion": "1.2.2",
-    "dependencyType": "transitiveDependency"
-  },
-  "@radix-ui/react-focus-guards@1.2.1": {
-    "name": "@radix-ui/react-focus-guards",
-    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
-    "file": "LICENSE",
-    "type": "MIT",
-    "url": "https://github.com/radix-ui/primitives",
-    "version": "1.2.1",
-    "requiredVersion": "1.2.1",
-    "parentPackages": [
-      {
-        "name": "@radix-ui/react-dialog",
-        "requiredVersion": "^1.1.1",
-        "resolvedVersion": "1.3.2"
-      }
-    ],
-    "parentPackageRequiredVersion": "^1.1.1",
-    "parentPackageResolvedVersion": "1.3.2",
-    "dependencyType": "transitiveDependency"
-  },
-  "@radix-ui/react-focus-scope@1.3.2": {
-    "name": "@radix-ui/react-focus-scope",
-    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
-    "file": "LICENSE",
-    "type": "MIT",
-    "url": "https://github.com/radix-ui/primitives",
-    "version": "1.3.2",
-    "requiredVersion": "1.3.2",
-    "parentPackages": [
-      {
-        "name": "@radix-ui/react-dialog",
-        "requiredVersion": "^1.1.1",
-        "resolvedVersion": "1.3.2"
-      }
-    ],
-    "parentPackageRequiredVersion": "^1.1.1",
-    "parentPackageResolvedVersion": "1.3.2",
-    "dependencyType": "transitiveDependency"
-  },
-  "@radix-ui/react-portal@1.2.1": {
-    "name": "@radix-ui/react-portal",
-    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
-    "file": "LICENSE",
-    "type": "MIT",
-    "url": "https://github.com/radix-ui/primitives",
-    "version": "1.2.1",
-    "requiredVersion": "1.2.1",
-    "parentPackages": [
-      {
-        "name": "@radix-ui/react-dialog",
-        "requiredVersion": "^1.1.1",
-        "resolvedVersion": "1.3.2"
-      }
-    ],
-    "parentPackageRequiredVersion": "^1.1.1",
-    "parentPackageResolvedVersion": "1.3.2",
-    "dependencyType": "transitiveDependency"
-  },
-  "@radix-ui/react-id@1.1.5": {
-    "name": "@radix-ui/react-id",
-    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
-    "file": "LICENSE",
-    "type": "MIT",
-    "url": "https://github.com/radix-ui/primitives",
-    "version": "1.1.5",
-    "requiredVersion": "1.1.5",
-    "parentPackages": [
-      {
-        "name": "@radix-ui/react-dialog",
-        "requiredVersion": "^1.1.1",
-        "resolvedVersion": "1.3.2"
-      }
-    ],
-    "parentPackageRequiredVersion": "^1.1.1",
-    "parentPackageResolvedVersion": "1.3.2",
-    "dependencyType": "transitiveDependency"
-  },
-  "@radix-ui/react-presence@1.1.12": {
-    "name": "@radix-ui/react-presence",
-    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
-    "file": "LICENSE",
-    "type": "MIT",
-    "url": "https://github.com/radix-ui/primitives",
-    "version": "1.1.12",
-    "requiredVersion": "1.1.12",
-    "parentPackages": [
-      {
-        "name": "@radix-ui/react-dialog",
-        "requiredVersion": "^1.1.1",
-        "resolvedVersion": "1.3.2"
-      }
-    ],
-    "parentPackageRequiredVersion": "^1.1.1",
-    "parentPackageResolvedVersion": "1.3.2",
-    "dependencyType": "transitiveDependency"
-  },
-  "@radix-ui/react-use-controllable-state@1.3.1": {
-    "name": "@radix-ui/react-use-controllable-state",
-    "content": "MIT License\n\nCopyright (c) 2022 WorkOS\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
-    "file": "LICENSE",
-    "type": "MIT",
-    "url": "https://github.com/radix-ui/primitives",
-    "version": "1.3.1",
-    "requiredVersion": "1.3.1",
-    "parentPackages": [
-      {
-        "name": "@radix-ui/react-dialog",
-        "requiredVersion": "^1.1.1",
-        "resolvedVersion": "1.3.2"
-      }
-    ],
-    "parentPackageRequiredVersion": "^1.1.1",
-    "parentPackageResolvedVersion": "1.3.2",
     "dependencyType": "transitiveDependency"
   },
   "@radix-ui/react-tabs@1.1.21": {
