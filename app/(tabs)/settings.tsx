@@ -279,12 +279,14 @@ export default function SettingsScreen() {
     } else {
       const file = await saveFile(fileName, opml);
       const directory = await exportFile(file);
-      Toast.show({
-        type: "success",
-        text1: t("export"),
-        text2: `${directory?.name}/${fileName}`,
-        position: "bottom",
-      });
+      if (directory) {
+        Toast.show({
+          type: "success",
+          text1: t("export"),
+          text2: `${directory?.name}/${fileName}`,
+          position: "bottom",
+        });
+      }
     }
   }
 
