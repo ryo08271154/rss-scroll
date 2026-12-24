@@ -115,7 +115,7 @@ export default function CategoryCustomizationScreen() {
       </Modal>
 
       <DraggableFlatList
-        style={{ flex: 1 }}
+        style={Platform.OS === "web" ? { flex: 1 } : undefined}
         containerStyle={Platform.OS === "web" ? { flex: 1 } : undefined}
         data={categories}
         keyExtractor={(item: Category) => item.name}
