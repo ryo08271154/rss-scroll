@@ -1,5 +1,4 @@
 import { SettingsContext } from "@/context/SettingsContext";
-import * as Haptics from "expo-haptics";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { openBrowserAsync } from "expo-web-browser";
 import { useContext, useEffect, useState } from "react";
@@ -17,8 +16,6 @@ export default function ReaderScreen() {
     useContext(SettingsContext);
 
   useEffect(() => {
-    Haptics.performAndroidHapticsAsync(Haptics.AndroidHaptics.Context_Click);
-
     if (!url) {
       router.back();
       return;
