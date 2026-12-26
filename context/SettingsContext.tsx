@@ -1,6 +1,7 @@
 import { SettingItem } from "@/types/settings";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Application from "expo-application";
+import Constants from "expo-constants";
 import { useRouter } from "expo-router";
 import {
   createContext,
@@ -67,7 +68,9 @@ export const SettingsProvider: FC<{ children: ReactNode }> = ({
       name: t("version"),
       type: "info",
       key: "version",
-      description: Application.nativeApplicationVersion || "",
+      description:
+        Application.nativeApplicationVersion ||
+        `${Platform.OS}-${Constants.expoConfig?.extra?.date}`,
     },
   ];
   const [settings, setSettings] = useState<SettingItem[]>(settingItems);
@@ -99,13 +102,22 @@ export const SettingsProvider: FC<{ children: ReactNode }> = ({
     await loadSettings();
   }
 
+  function removeSettingItem(key: string) {
+    const index = settingItems.findIndex((item) => item.key === key);
+    if (index === -1) return;
+    settingItems.splice(index, 1);
+  }
+
   useEffect(() => {
+    // 使えない設定消す
     if (Platform.OS === "web") {
-      settingItems.splice(1, 2);
-      settingItems.splice(2);
+      removeSettingItem("readerMode");
+      removeSettingItem("notifications");
     } else if (Platform.isTV) {
-      settingItems.splice(2);
+      removeSettingItem("notifications");
+      removeSettingItem("categoryCustomizationEnabled");
     }
+
     // eslint-disable-next-line react-hooks/set-state-in-effect
     loadSettings();
   }, []);
