@@ -4,7 +4,8 @@ import { SettingItem } from "@/types/settings";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { XMLParser } from "fast-xml-parser";
 import { Alert, Platform } from "react-native";
-export async function fetchRss(url: string): Promise<any> {
+
+export async function parseXml(xml: string): Promise<any> {
   const parser = new XMLParser({
     ignoreAttributes: false,
     attributeNamePrefix: "@_",
@@ -12,7 +13,10 @@ export async function fetchRss(url: string): Promise<any> {
     parseTagValue: true,
     isArray: (name) => ["item", "entry", "media:content"].includes(name),
   });
+  return await parser.parse(xml);
+}
 
+export async function fetchRss(url: string): Promise<any> {
   // Web 環境では CORS 回避のためプロキシ API を経由する
   let fetchUrl = url;
   if (Platform.OS === "web") {
@@ -26,9 +30,7 @@ export async function fetchRss(url: string): Promise<any> {
   console.log(`Fetching RSS: ${url} - Status: ${res.status}`);
   const xml = await res.text();
 
-  const parsed = await parser.parse(xml);
-
-  return parsed;
+  return parseXml(xml);
 }
 
 export async function fetchAllRss(
@@ -73,8 +75,8 @@ export async function getCachedRssItems(url: string): Promise<any[] | null> {
     return null;
   }
 }
-export async function clearCachedRssItems() {
-  await AsyncStorage.removeItem("rssItems");
+export async function clearCachedRssItems(url: string) {
+  await AsyncStorage.removeItem(`rssItems:${url}`);
 }
 export async function getRss(
   useCache: boolean = true,
@@ -102,7 +104,7 @@ function extractImageUrl(item: any): string {
   }
 
   // 3. description内のimgタグ
-  const description = item.description?.__cdata ?? item.description ?? "";
+  const description = extractText(item.description);
   const imgMatch = description.match(/<img[^>]+src="([^"]+)"/);
   if (imgMatch) return imgMatch[1];
 
@@ -159,14 +161,23 @@ export async function getRssArticles(
   const articles: Article[] = [];
 
   for (const feed of feeds) {
-    const channel = feed?.rss?.channel ?? feed?.feed;
+    const rdf = feed?.["rdf:RDF"];
+    const channel =
+      feed?.rss?.channel ?? feed?.feed ?? rdf?.channel ?? feed?.channel;
     if (!channel) continue;
 
     const source = channel.title?.__cdata ?? channel.title ?? "Unknown Feed";
-    const items: any[] = [channel.item ?? channel.entry].flat().filter(Boolean);
+    const items: any[] = [
+      channel.item ?? channel.entry ?? rdf?.item ?? feed?.item ?? feed?.entry,
+    ]
+      .flat()
+      .filter(Boolean);
 
     for (const item of items) {
-      const url = item.link?.["@_href"] ?? item.link ?? "";
+      const url =
+        extractText(item.link?.["@_href"]) ||
+        extractText(item.link) ||
+        extractText(item["@_rdf:about"]);
 
       // カテゴリーでフィルタリング
       if (keywords) {
@@ -190,7 +201,9 @@ export async function getRssArticles(
           .join("\n"),
         imageUrl: extractImageUrl(item),
         url,
-        pubDate: item.pubDate ?? item.published ?? item.updated,
+        pubDate: extractText(
+          item.pubDate ?? item.published ?? item.updated ?? item["dc:date"],
+        ),
         source,
       });
     }

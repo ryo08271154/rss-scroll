@@ -9,13 +9,16 @@ import { useTranslation } from "react-i18next";
 import {
   Button,
   Modal,
+  Platform,
   StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
-import DraggableFlatList from "react-native-draggable-flatlist";
+import DraggableFlatList, {
+  ScaleDecorator,
+} from "react-native-draggable-flatlist";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function CategoryCustomizationScreen() {
@@ -26,7 +29,6 @@ export default function CategoryCustomizationScreen() {
   const [newCategoryKeywords, setNewCategoryKeywords] = useState<string>("");
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [removeTarget, setRemoveTarget] = useState<Category | null>(null);
-
   useEffect(() => {
     AsyncStorage.getItem("categories").then((value) => {
       if (value) {
@@ -113,28 +115,36 @@ export default function CategoryCustomizationScreen() {
       </Modal>
 
       <DraggableFlatList
+        style={Platform.OS === "web" ? { flex: 1 } : undefined}
+        containerStyle={Platform.OS === "web" ? { flex: 1 } : undefined}
         data={categories}
         keyExtractor={(item: Category) => item.name}
-        renderItem={({ item, drag }) => (
-          <TouchableOpacity
-            style={[styles.item, { backgroundColor: c.background }]}
-            onPress={() => {
-              setRemoveTarget(item);
-            }}
-            onLongPress={() => {
-              drag();
-            }}
-          >
-            <View style={{ flex: 1 }}>
-              <Text style={[styles.itemText, { color: c.text }]}>
-                {item.name}
-              </Text>
-              <Text style={{ color: c.text }}>{item.keywords.join(", ")}</Text>
-            </View>
-            <Ionicons name="reorder-three-outline" size={28} color={c.text} />
-          </TouchableOpacity>
+        renderItem={({ item, drag, isActive }) => (
+          <ScaleDecorator>
+            <TouchableOpacity
+              style={[styles.item, { backgroundColor: c.background }]}
+              onPress={() => {
+                setRemoveTarget(item);
+              }}
+              onLongPress={drag}
+              disabled={isActive}
+            >
+              <View style={{ flex: 1 }}>
+                <Text style={[styles.itemText, { color: c.text }]}>
+                  {item.name}
+                </Text>
+                <Text style={{ color: c.text }}>
+                  {item.keywords.join(", ")}
+                </Text>
+              </View>
+              <Ionicons name="reorder-three-outline" size={28} color={c.text} />
+            </TouchableOpacity>
+          </ScaleDecorator>
         )}
-        onDragEnd={({ data }) => setCategories(data)}
+        activationDistance={1}
+        onDragEnd={({ data }) => {
+          setCategories(data);
+        }}
       />
 
       <BottomModal

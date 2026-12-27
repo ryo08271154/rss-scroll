@@ -1,10 +1,10 @@
 import { ThemeContext } from "@/context/ThemeContext";
 import { useToggleSavedArticle } from "@/hooks/useToggleSavedArticle";
 import { Article } from "@/types/article";
+import * as Haptics from "expo-haptics";
 import { ImageBackground } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
-
 import { useContext } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import {
@@ -70,6 +70,7 @@ export default function ReelCard({
     .runOnJS(true)
     .direction(Directions.LEFT)
     .onStart(() => {
+      Haptics.performAndroidHapticsAsync(Haptics.AndroidHaptics.Gesture_Start);
       router.push({
         pathname: "/article-list",
         params: {

@@ -1,4 +1,5 @@
 import { SavedArticleIdsContext } from "@/context/SavedArticleIdsContext";
+import * as Haptics from "expo-haptics";
 import { useContext } from "react";
 import { useTranslation } from "react-i18next";
 import Toast from "react-native-toast-message";
@@ -9,6 +10,10 @@ export function useToggleSavedArticle() {
 
   async function toggleSavedArticle(articleId: string) {
     const isSaved = await toggleSavedArticleId(articleId);
+
+    Haptics.performAndroidHapticsAsync(
+      isSaved ? Haptics.AndroidHaptics.Confirm : Haptics.AndroidHaptics.Reject,
+    );
 
     Toast.show({
       type: isSaved ? "success" : "error",

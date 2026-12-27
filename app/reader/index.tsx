@@ -5,6 +5,7 @@ import { useContext, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Alert, Linking, Platform, Text } from "react-native";
 import { WebView, WebViewNavigation } from "react-native-webview";
+
 export default function ReaderScreen() {
   const router = useRouter();
   const { t } = useTranslation();

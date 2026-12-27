@@ -1,16 +1,21 @@
 import UpdateAvailable from "@/components/UpdateAvailable";
 import { SettingsContext } from "@/context/SettingsContext";
 import { ThemeContext } from "@/context/ThemeContext";
+import { exportFile, saveFile } from "@/lib/file";
 import {
   cancelAllNotifications,
   requestNotificationPermission,
 } from "@/lib/notifications";
-import { fetchRss } from "@/lib/rss";
+import { clearCachedRssItems, fetchRss, parseXml } from "@/lib/rss";
 import { reloadAppAsync } from "expo";
 import * as Application from "expo-application";
+import * as BackgroundTask from "expo-background-task";
 import Constants from "expo-constants";
 import * as Device from "expo-device";
-import { router, Tabs } from "expo-router";
+import * as DocumentPicker from "expo-document-picker";
+import { File } from "expo-file-system";
+import * as Haptics from "expo-haptics";
+import { router, Tabs, useLocalSearchParams } from "expo-router";
 import { openBrowserAsync } from "expo-web-browser";
 import { useContext, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -34,7 +39,8 @@ export default function SettingsScreen() {
   const { t } = useTranslation();
   const { settings, setSettings, saveSettings, resetSettings } =
     useContext(SettingsContext);
-  const [newUrl, setNewUrl] = useState("");
+  const { url, text } = useLocalSearchParams<{ url?: string; text?: string }>();
+  const [newUrl, setNewUrl] = useState(url || text || "");
   const [isCheckingUrl, setIsCheckingUrl] = useState(false);
 
   const c = useContext(ThemeContext);
@@ -76,6 +82,7 @@ export default function SettingsScreen() {
           return;
         }
       } else {
+        await BackgroundTask.unregisterTaskAsync("ARTICLE_NOTIFICATIONS_TASK");
         cancelAllNotifications();
       }
     }
@@ -159,11 +166,128 @@ export default function SettingsScreen() {
     }
   }
 
-  function handleRemoveUrl(indexToRemove: number) {
+  async function handleRemoveUrl(indexToRemove: number) {
     const currentItem = settings.find((item) => item.key === "rssFeedUrls");
     const urls = Array.isArray(currentItem?.value) ? currentItem.value : [];
     const nextUrls = urls.filter((_, index) => index !== indexToRemove);
     handleChange("rssFeedUrls", nextUrls);
+    await clearCachedRssItems(urls[indexToRemove]);
+  }
+
+  function collectFeedUrls(node: any): string[] {
+    if (Array.isArray(node)) return node.flatMap(collectFeedUrls);
+    if (!node || typeof node !== "object") return [];
+
+    const url = node["@_xmlUrl"];
+    if (typeof url === "string") return [url];
+    return collectFeedUrls(node.outline);
+  }
+
+  async function handleImportOpml() {
+    try {
+      const result = await DocumentPicker.getDocumentAsync({
+        type:
+          Platform.OS === "web"
+            ? ["*/*"]
+            : [
+                "text/x-opml",
+                "text/xml",
+                "application/xml",
+                "application/octet-stream",
+              ],
+      });
+      if (result.canceled) return;
+      const asset = result.assets[0];
+
+      let xml: string;
+      if (Platform.OS === "web") {
+        if (!asset.file) return;
+        xml = await asset.file.text();
+      } else {
+        const file = new File(asset.uri);
+        xml = await file.text();
+      }
+
+      const parsed = await parseXml(xml);
+      const outline = parsed?.opml?.body?.outline;
+      if (!outline) {
+        throw new Error("No outlines found in OPML file.");
+      }
+
+      // 追加されているURLを除外して取得する
+      const urls = collectFeedUrls(outline).filter(
+        (url: string) =>
+          !settings.find((s) => s.key === "rssFeedUrls")?.value.includes(url),
+      );
+
+      await handleChange("rssFeedUrls", [
+        ...settings.find((item) => item.key === "rssFeedUrls")?.value,
+        ...urls,
+      ]);
+      Toast.show({
+        type: "success",
+        text1: t("import"),
+        text2: `${t("success")}: ${urls.length}`,
+        position: "bottom",
+      });
+    } catch (error: any) {
+      console.error(error);
+      Toast.show({
+        type: "error",
+        text1: t("import"),
+        text2: `${t("error")}: ${error.message}`,
+        position: "bottom",
+      });
+    }
+  }
+
+  async function handleExportOpml() {
+    const urls = settings.find((item) => item.key === "rssFeedUrls")?.value;
+    const opml = `<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>RSS Scroll</title>
+  </head>
+  <body>
+    <outline text="RSS Scroll" title="RSS Scroll">
+      ${urls
+        .map(
+          (url: string) =>
+            `<outline text="${url}" title="${url}" type="rss" xmlUrl="${url}" />`,
+        )
+        // 改行してインデントを揃える
+        .join("\n      ")}
+    </outline>
+  </body>
+</opml>`;
+
+    const fileName = `rss-scroll-export-${new Date().toISOString().replaceAll("/", "-").replaceAll(":", "-")}.opml`;
+    if (Platform.OS === "web") {
+      const blob = new Blob([opml], {
+        type: "application/xml;charset=utf-8",
+      });
+
+      const blobUrl = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = blobUrl;
+      a.download = fileName;
+
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    } else {
+      const file = await saveFile(fileName, opml);
+      const directory = await exportFile(file);
+      if (directory) {
+        Toast.show({
+          type: "success",
+          text1: t("export"),
+          text2: `${directory?.name}/${fileName}`,
+          position: "bottom",
+        });
+      }
+    }
   }
 
   function launchNotice() {
@@ -236,6 +360,11 @@ export default function SettingsScreen() {
               <Switch
                 value={setting.value}
                 onValueChange={(newValue) => {
+                  Haptics.performAndroidHapticsAsync(
+                    newValue === true
+                      ? Haptics.AndroidHaptics.Toggle_On
+                      : Haptics.AndroidHaptics.Toggle_Off,
+                  );
                   handleChange(setting.key, newValue);
                 }}
               />
@@ -268,6 +397,16 @@ export default function SettingsScreen() {
                     onPress={() => handleAddUrl(newUrl)}
                   />
                 )}
+
+                <Button
+                  title={`${t("import")} (OPML)`}
+                  onPress={handleImportOpml}
+                />
+                <Button
+                  title={`${t("export")} (OPML)`}
+                  onPress={handleExportOpml}
+                />
+
                 {Array.isArray(setting.value) && setting.value.length > 0 ? (
                   <View style={styles.urlList}>
                     {setting.value.map((url: string, urlIndex: number) => (
@@ -293,6 +432,8 @@ export default function SettingsScreen() {
           </View>
         );
       })}
+      {__DEV__ && <Button title="Labs" onPress={() => router.push("/labs")} />}
+
       {!Platform.isTV && Device.brand !== "oculus" && Platform.OS !== "web" && (
         <Button
           title={t("languageSettings")}
@@ -318,7 +459,27 @@ export default function SettingsScreen() {
           }}
         />
       )}
-      <Button title={t("resetSettings")} onPress={resetSettings} />
+      <Button
+        title={t("resetSettings")}
+        onPress={() => {
+          if (Platform.OS === "web") {
+            confirm(t("resetSettings")) && resetSettings();
+          } else {
+            Alert.alert(t("resetSettings"), "", [
+              {
+                text: t("cancel"),
+                style: "cancel",
+              },
+              {
+                text: t("ok"),
+                onPress: () => {
+                  resetSettings();
+                },
+              },
+            ]);
+          }
+        }}
+      />
       <Button
         title="GitHub"
         onPress={() =>
@@ -357,6 +518,7 @@ const styles = StyleSheet.create({
   },
   urlsContainer: {
     marginBottom: 12,
+    gap: 20,
   },
   urlList: {
     marginTop: 12,
