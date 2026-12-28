@@ -3,6 +3,7 @@ export type Article = {
   title: string;
   description: string;
   imageUrl: string;
+  mediaUrl?: string;
   url: string;
   pubDate?: string;
   summary?: string;

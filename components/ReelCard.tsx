@@ -12,6 +12,7 @@ import {
   Gesture,
   GestureDetector,
 } from "react-native-gesture-handler";
+import MediaPlayer from "./MediaPlayer";
 
 const styles = StyleSheet.create({
   card: {
@@ -32,12 +33,14 @@ type Props = {
   height: number;
   modalVisible: boolean;
   setModalVisible: (visible: boolean) => void;
+  play: boolean;
 };
 export default function ReelCard({
   article,
   height,
   modalVisible,
   setModalVisible,
+  play,
 }: Props) {
   const c = useContext(ThemeContext);
   const router = useRouter();
@@ -87,6 +90,16 @@ export default function ReelCard({
       Gesture.Exclusive(longPress, doubleTap, singleTap),
     ),
   );
+
+  if (article.mediaUrl && play) {
+    return (
+      <GestureDetector gesture={composed}>
+        <View style={[{ height }]}>
+          <MediaPlayer uri={article.mediaUrl} />
+        </View>
+      </GestureDetector>
+    );
+  }
 
   return (
     <GestureDetector gesture={composed}>

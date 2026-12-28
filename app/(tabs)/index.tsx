@@ -36,6 +36,7 @@ export default function HomeScreen() {
   const { t } = useTranslation();
 
   const indexRef = useRef(0);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [articles, setArticles] = useState<Article[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<Category>({
     name: t("all"),
@@ -58,10 +59,14 @@ export default function HomeScreen() {
   const [isFocused, setIsFocused] = useState(false);
   const { toggleSavedArticle } = useToggleSavedArticle();
 
+  const sleep = (ms: number): Promise<void> =>
+    new Promise((resolve) => setTimeout(resolve, ms));
+
   const handleScrollEnd = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     // スクロール位置から現在のインデックスを計算
     indexRef.current =
       height > 0 ? Math.round(e.nativeEvent.contentOffset.y / height) : 0;
+    setActiveIndex(indexRef.current);
 
     // 表示済みに追加
     const article = articles[indexRef.current];
@@ -227,7 +232,12 @@ export default function HomeScreen() {
       activateKeepAwakeAsync();
     }
 
-    const interval = setInterval(() => {
+    const interval = setInterval(async () => {
+      // メディアがある場合は長くする
+      if (articles[indexRef.current].mediaUrl) {
+        await sleep(10000);
+      }
+
       if (indexRef.current < articles.length - 1) {
         flatListRef.current?.scrollToIndex({
           animated: true,
@@ -344,12 +354,13 @@ export default function HomeScreen() {
         disableIntervalMomentum
         showsVerticalScrollIndicator={false}
         decelerationRate="fast"
-        renderItem={({ item }) => (
+        renderItem={({ item, index }) => (
           <ReelCard
             article={item}
             height={height}
             modalVisible={modalVisible}
             setModalVisible={setModalVisible}
+            play={activeIndex === index}
           />
         )}
         refreshControl={
