@@ -55,12 +55,23 @@ export default function HomeScreen() {
 
   const [modalVisible, setModalVisible] = useState(false);
   const [autoScroll, setAutoScroll] = useState(false);
+  const [autoPlay, setAutoPlay] = useState(true);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   const [isFocused, setIsFocused] = useState(false);
   const { toggleSavedArticle } = useToggleSavedArticle();
 
   const sleep = (ms: number): Promise<void> =>
     new Promise((resolve) => setTimeout(resolve, ms));
+
+  const modalSettings: {
+    text: string;
+    value: any;
+    onValueChange: (value: boolean) => void;
+  }[] = [
+    { text: t("autoScroll"), value: autoScroll, onValueChange: setAutoScroll },
+    { text: t("autoPlay"), value: autoPlay, onValueChange: setAutoPlay },
+  ];
 
   const handleScrollEnd = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     // スクロール位置から現在のインデックスを計算
@@ -188,9 +199,14 @@ export default function HomeScreen() {
     onRefresh();
     (async () => {
       const savedAutoScroll = await AsyncStorage.getItem("autoScroll");
+      const savedAutoPlay = await AsyncStorage.getItem("autoPlay");
       if (savedAutoScroll !== null) {
         setAutoScroll(JSON.parse(savedAutoScroll));
       }
+      if (savedAutoPlay !== null) {
+        setAutoPlay(JSON.parse(savedAutoPlay));
+      }
+      setIsLoaded(true);
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -256,10 +272,12 @@ export default function HomeScreen() {
     };
   }, [t, autoScroll, articles.length, onRefresh]);
 
-  // 自動スクロールの状態を保存
+  // 自動スクロールと自動再生の状態を保存
   useEffect(() => {
+    if (!isLoaded) return;
     AsyncStorage.setItem("autoScroll", JSON.stringify(autoScroll));
-  }, [autoScroll]);
+    AsyncStorage.setItem("autoPlay", JSON.stringify(autoPlay));
+  }, [isLoaded, autoScroll, autoPlay]);
 
   // TV用
   useTVEventHandler?.((event) => {
@@ -360,7 +378,8 @@ export default function HomeScreen() {
             height={height}
             modalVisible={modalVisible}
             setModalVisible={setModalVisible}
-            play={activeIndex === index}
+            active={activeIndex === index}
+            autoPlay={autoPlay}
           />
         )}
         refreshControl={
@@ -387,12 +406,17 @@ export default function HomeScreen() {
           Platform.OS !== "web" ? handleScrollEnd(e) : undefined
         }
       />
+
       <BottomModal
         visible={modalVisible}
         onClose={() => setModalVisible(false)}
       >
-        <Text>{t("autoScroll")}</Text>
-        <Switch value={autoScroll} onValueChange={setAutoScroll} />
+        {modalSettings.map((item, index) => (
+          <View key={index}>
+            <Text>{item.text}</Text>
+            <Switch value={item.value} onValueChange={item.onValueChange} />
+          </View>
+        ))}
       </BottomModal>
     </View>
   );

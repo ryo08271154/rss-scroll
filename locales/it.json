@@ -57,6 +57,7 @@
 
   "autoScroll": "Scorrimento automatico",
   "autoScrollHint": "Gli articoli avanzano automaticamente ogni 10 secondi. Tieni premuto un articolo per aprire le impostazioni.",
+  "autoPlay": "Riproduzione automatica",
 
   "noNewArticlesTitle": "Nessun nuovo articolo",
   "noNewArticlesMessage": "Non ci sono nuovi articoli, quindi stiamo mostrando gli articoli già visualizzati.",

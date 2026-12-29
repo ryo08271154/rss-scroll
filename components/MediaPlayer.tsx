@@ -1,4 +1,5 @@
 import { Platform } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import WebView from "react-native-webview";
 
 type Props = {
@@ -6,6 +7,10 @@ type Props = {
 };
 
 export default function MediaPlayer({ uri }: Props) {
+  const insets = useSafeAreaInsets();
+  //カテゴリーピッカーの部分空ける
+  const marginTop = insets.top + 16;
+
   function getEmbedUrl() {
     let videoId: string | null;
     const url = new URL(uri);
@@ -29,6 +34,7 @@ export default function MediaPlayer({ uri }: Props) {
           html, body {
             width: 100%;
             height: 100%;
+            margin: 0;
           }
 
           iframe {
@@ -46,14 +52,14 @@ export default function MediaPlayer({ uri }: Props) {
   if (Platform.OS === "web") {
     return (
       <div
-        style={{ flex: 1, marginTop: 50 }}
+        style={{ flex: 1, marginTop, zIndex: 100 }}
         dangerouslySetInnerHTML={{ __html: html }}
       />
     );
   }
   return (
     <WebView
-      style={{ marginTop: 50 }}
+      style={{ flex: 1, marginTop }}
       source={{
         html,
         baseUrl: "https://rss-scroll.vercel.app/",
