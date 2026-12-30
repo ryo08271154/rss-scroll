@@ -29,7 +29,7 @@ export default function MediaPlayer({ uri }: Props) {
     <!DOCTYPE html>
     <html>
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
         <style>
           html, body {
             width: 100%;

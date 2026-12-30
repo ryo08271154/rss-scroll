@@ -7,7 +7,13 @@ import { ImageBackground } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
 import { useContext, useEffect, useState } from "react";
-import { AppState, Pressable, StyleSheet, Text, View } from "react-native";
+import {
+  AppState,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import {
   Directions,
   Gesture,
@@ -158,10 +164,7 @@ export default function ReelCard({
                 longPress,
               )}
             >
-              <Pressable
-                style={{
-                  zIndex: 2,
-                }}
+              <TouchableOpacity
                 onPress={() => {
                   setIsPlaying(!isPlaying);
                 }}
@@ -171,7 +174,7 @@ export default function ReelCard({
                 ) : (
                   <Ionicons name="stop" size={16} />
                 )}
-              </Pressable>
+              </TouchableOpacity>
             </GestureDetector>
           ) : null}
         </ImageBackground>
