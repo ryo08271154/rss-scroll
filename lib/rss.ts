@@ -111,9 +111,10 @@ function extractImageUrl(item: any): string {
   return "";
 }
 function extractMediaUrl(item: any): string {
+  const mediaGroups = [item["media:group"]].flat().filter(Boolean);
   const mediaContents = [
     item["media:content"],
-    item["media:group"]?.["media:content"],
+    ...mediaGroups.map((group) => group["media:content"]),
   ]
     .flat()
     .filter(Boolean);
@@ -228,7 +229,7 @@ export async function getRssArticles(
           .slice(0, 2)
           .join("\n"),
         imageUrl: extractImageUrl(item),
-          mediaUrl: extractMediaUrl(item),
+        mediaUrl: extractMediaUrl(item),
         url,
         pubDate: extractText(
           item.pubDate ?? item.published ?? item.updated ?? item["dc:date"],

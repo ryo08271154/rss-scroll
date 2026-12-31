@@ -249,11 +249,6 @@ export default function HomeScreen() {
     }
 
     const interval = setInterval(async () => {
-      // メディアがある場合は長くする
-      if (articles[indexRef.current].mediaUrl) {
-        await sleep(10000);
-      }
-
       if (indexRef.current < articles.length - 1) {
         flatListRef.current?.scrollToIndex({
           animated: true,

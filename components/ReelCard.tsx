@@ -111,6 +111,7 @@ export default function ReelCard({
         setCanPlay(false);
       }
     });
+    return () => sub.remove();
   }, []);
 
   return (

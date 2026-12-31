@@ -11,19 +11,28 @@ export default function MediaPlayer({ uri }: Props) {
   //カテゴリーピッカーの部分空ける
   const marginTop = insets.top + 16;
 
-  function getEmbedUrl() {
+  function getEmbedUrl(): string | null {
     let videoId: string | null;
-    const url = new URL(uri);
+    try {
+      const url = new URL(uri);
+      if (!["http:", "https:"].includes(url.protocol)) return null;
 
-    if (url.hostname === "www.youtube.com") {
-      videoId = url.pathname.split("/")[2];
-      if (!videoId) return;
-      return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1`;
+      if (url.hostname === "www.youtube.com") {
+        videoId = url.searchParams.get("v");
+        if (!videoId) {
+          videoId = url.pathname.split("/")[2];
+        }
+        if (!videoId) return null;
+        return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1`;
+      }
+      return url.href;
+    } catch {
+      return null;
     }
-    return uri;
   }
 
   const embedUrl = getEmbedUrl();
+  if (!embedUrl) return;
 
   const html = `
     <!DOCTYPE html>
@@ -51,10 +60,11 @@ export default function MediaPlayer({ uri }: Props) {
 
   if (Platform.OS === "web") {
     return (
-      <div
+      <iframe
         style={{ flex: 1, marginTop, zIndex: 100 }}
-        dangerouslySetInnerHTML={{ __html: html }}
-      />
+        src={embedUrl}
+        allow="autoplay"
+      ></iframe>
     );
   }
   return (
