@@ -1,17 +1,25 @@
 import { ThemeContext } from "@/context/ThemeContext";
 import { useToggleSavedArticle } from "@/hooks/useToggleSavedArticle";
 import { Article } from "@/types/article";
+import Ionicons from "@react-native-vector-icons/ionicons";
 import * as Haptics from "expo-haptics";
 import { ImageBackground } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
-import { useContext } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { useContext, useEffect, useState } from "react";
+import {
+  AppState,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import {
   Directions,
   Gesture,
   GestureDetector,
 } from "react-native-gesture-handler";
+import MediaPlayer from "./MediaPlayer";
 
 const styles = StyleSheet.create({
   card: {
@@ -32,16 +40,22 @@ type Props = {
   height: number;
   modalVisible: boolean;
   setModalVisible: (visible: boolean) => void;
+  active: boolean;
+  autoPlay: boolean;
 };
 export default function ReelCard({
   article,
   height,
   modalVisible,
   setModalVisible,
+  active,
+  autoPlay,
 }: Props) {
   const c = useContext(ThemeContext);
   const router = useRouter();
   const { toggleSavedArticle } = useToggleSavedArticle();
+  const [canPlay, setCanPlay] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   const nativeGesture = Gesture.Native();
 
@@ -88,6 +102,18 @@ export default function ReelCard({
     ),
   );
 
+  useEffect(() => {
+    // アプリを閉じている間再生されないようにする
+    const sub = AppState.addEventListener("change", (state) => {
+      if (state === "active") {
+        setCanPlay(true);
+      } else if (state === "background") {
+        setCanPlay(false);
+      }
+    });
+    return () => sub.remove();
+  }, []);
+
   return (
     <GestureDetector gesture={composed}>
       <View style={[{ height }]}>
@@ -103,6 +129,19 @@ export default function ReelCard({
             style={styles.gradient}
           />
 
+          {article.mediaUrl && active && canPlay && (isPlaying || autoPlay) ? (
+            <GestureDetector
+              gesture={Gesture.Native().blocksExternalGesture(
+                singleTap,
+                doubleTap,
+                swipeLeft,
+                longPress,
+              )}
+            >
+              <MediaPlayer uri={article.mediaUrl} />
+            </GestureDetector>
+          ) : null}
+
           <Text style={[styles.source, { color: c.source }]}>
             {article.source}
             {article.pubDate
@@ -116,6 +155,29 @@ export default function ReelCard({
           <Text style={[styles.description, { color: c.text }]}>
             {article.description}
           </Text>
+
+          {article?.mediaUrl && !autoPlay ? (
+            <GestureDetector
+              gesture={Gesture.Native().blocksExternalGesture(
+                singleTap,
+                doubleTap,
+                swipeLeft,
+                longPress,
+              )}
+            >
+              <TouchableOpacity
+                onPress={() => {
+                  setIsPlaying(!isPlaying);
+                }}
+              >
+                {!isPlaying ? (
+                  <Ionicons name="play" size={16} />
+                ) : (
+                  <Ionicons name="stop" size={16} />
+                )}
+              </TouchableOpacity>
+            </GestureDetector>
+          ) : null}
         </ImageBackground>
       </View>
     </GestureDetector>

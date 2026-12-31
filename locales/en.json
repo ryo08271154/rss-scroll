@@ -57,6 +57,7 @@
 
   "autoScroll": "Auto Scroll",
   "autoScrollHint": "The articles will automatically advance every 10 seconds. Long press an article to open the settings.",
+  "autoPlay": "Auto Play",
 
   "noNewArticlesTitle": "No new articles",
   "noNewArticlesMessage": "There are no new articles, so we are showing already viewed articles.",

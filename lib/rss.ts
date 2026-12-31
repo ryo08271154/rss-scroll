@@ -110,6 +110,35 @@ function extractImageUrl(item: any): string {
 
   return "";
 }
+function extractMediaUrl(item: any): string {
+  const mediaGroups = [item["media:group"]].flat().filter(Boolean);
+  const mediaContents = [
+    item["media:content"],
+    ...mediaGroups.map((group) => group["media:content"]),
+  ]
+    .flat()
+    .filter(Boolean);
+
+  for (const mediaContent of mediaContents) {
+    const url = extractText(mediaContent?.["@_url"]);
+    const type = extractText(mediaContent?.["@_type"]);
+    const medium = extractText(mediaContent?.["@_medium"]);
+    if (url && !type.startsWith("image/") && medium !== "image") {
+      return url;
+    }
+  }
+
+  const enclosures = [item.enclosure].flat().filter(Boolean);
+  for (const enclosure of enclosures) {
+    const url = extractText(enclosure?.["@_url"]);
+    const type = extractText(enclosure?.["@_type"]);
+    if (url && !type.startsWith("image/")) {
+      return url;
+    }
+  }
+
+  return extractText(item["media:player"]?.["@_url"]);
+}
 function decodeNumericHtmlEntities(value: string): string {
   return value.replace(
     /&#(?:x([0-9a-f]+)|(\d+));?/gi,
@@ -200,6 +229,7 @@ export async function getRssArticles(
           .slice(0, 2)
           .join("\n"),
         imageUrl: extractImageUrl(item),
+        mediaUrl: extractMediaUrl(item),
         url,
         pubDate: extractText(
           item.pubDate ?? item.published ?? item.updated ?? item["dc:date"],

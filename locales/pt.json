@@ -57,6 +57,7 @@
 
   "autoScroll": "Rolagem automática",
   "autoScrollHint": "Os artigos avançam automaticamente a cada 10 segundos. Pressione e segure um artigo para abrir as configurações.",
+  "autoPlay": "Reprodução automática",
 
   "noNewArticlesTitle": "Nenhum artigo novo",
   "noNewArticlesMessage": "Não há artigos novos, então estamos exibindo os artigos já visualizados.",
