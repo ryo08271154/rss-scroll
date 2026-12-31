@@ -221,6 +221,7 @@ export async function getRssArticles(
         }
       }
 
+      const mediaUrl = extractMediaUrl(item);
       articles.push({
         id: extractText(item.guid) || extractText(item.id) || url,
         title: extractText(item.title) || "No Title",
@@ -229,8 +230,8 @@ export async function getRssArticles(
           .slice(0, 2)
           .join("\n"),
         imageUrl: extractImageUrl(item),
-        mediaUrl: extractMediaUrl(item),
-        url,
+        mediaUrl: mediaUrl,
+        url: url || mediaUrl,
         pubDate: extractText(
           item.pubDate ?? item.published ?? item.updated ?? item["dc:date"],
         ),

@@ -8,8 +8,12 @@ import { addViewedArticleId, getViewedArticleIds } from "@/lib/viewedArticles";
 import { Article } from "@/types/article";
 import { Category } from "@/types/categories";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import Ionicons, {
+  IoniconsIconName,
+} from "@react-native-vector-icons/ionicons";
 import { activateKeepAwakeAsync, deactivateKeepAwake } from "expo-keep-awake";
 import { Stack, Tabs, useNavigation, useRouter } from "expo-router";
+import { openBrowserAsync } from "expo-web-browser";
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -18,8 +22,11 @@ import {
   NativeSyntheticEvent,
   Platform,
   RefreshControl,
+  ScrollView,
+  Share,
   Switch,
   Text,
+  TouchableOpacity,
   View,
   useTVEventHandler,
 } from "react-native";
@@ -71,6 +78,49 @@ export default function HomeScreen() {
   }[] = [
     { text: t("autoScroll"), value: autoScroll, onValueChange: setAutoScroll },
     { text: t("autoPlay"), value: autoPlay, onValueChange: setAutoPlay },
+  ];
+  const modalActionButtons: {
+    text: string;
+    iconName: IoniconsIconName;
+    onPress: () => void;
+  }[] = [
+    {
+      text: "Open",
+      iconName: "open-outline",
+      onPress: async () => {
+        openBrowserAsync(articles[activeIndex].url);
+      },
+    },
+    {
+      text: t("saved"),
+      iconName: "bookmark",
+      onPress: async () => {
+        toggleSavedArticle(articles[activeIndex].id);
+      },
+    },
+    {
+      text: articles[activeIndex]?.source || "Source",
+      iconName: "library-outline",
+      onPress: async () => {
+        router.push({
+          pathname: "/article-list",
+          params: {
+            keywords: articles[activeIndex].source,
+          },
+        });
+      },
+    },
+    {
+      text: "Share",
+      iconName: "share-outline",
+      onPress: async () => {
+        const url = articles[activeIndex].url;
+        await Share.share({
+          url: url,
+          message: url,
+        });
+      },
+    },
   ];
 
   const handleScrollEnd = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
@@ -406,6 +456,40 @@ export default function HomeScreen() {
         visible={modalVisible}
         onClose={() => setModalVisible(false)}
       >
+        <ScrollView
+          style={{
+            // 余分なスペース出さないようにする
+            flexGrow: 0,
+          }}
+          horizontal
+        >
+          {modalActionButtons.map((item, index) => (
+            <View
+              key={index}
+              style={{
+                borderRadius: 8,
+                borderWidth: 1,
+                width: 50,
+                height: 50,
+              }}
+            >
+              <TouchableOpacity
+                style={{
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+                onPress={() => {
+                  setModalVisible(false);
+                  item.onPress();
+                }}
+              >
+                <Ionicons name={item.iconName} size={24} />
+                <Text numberOfLines={1}>{item.text}</Text>
+              </TouchableOpacity>
+            </View>
+          ))}
+        </ScrollView>
+
         {modalSettings.map((item, index) => (
           <View key={index}>
             <Text>{item.text}</Text>
